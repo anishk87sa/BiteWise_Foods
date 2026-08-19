@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiteWise — Compare. Choose. Save.</title>
+  <meta name="description" content="BiteWise - Smart food price comparison engine. Compare real menu prices, delivery charges, and platform fees across Zomato, Swiggy, and EatSure.">
+  
+  <!-- Modern Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= Site Header & Navbar ================= -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="BiteWise Home">
+        <div class="logo-icon-wrapper">
+          <span class="logo-icon">🍔</span>
+          <span class="logo-sparkle">✨</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Bite<span class="brand-accent">Wise</span></span>
+          <span class="brand-tagline">Compare. Choose. Save.</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#platforms" class="nav-link">Platforms</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="live-savings-pill">
+          <span class="savings-dot"></span>
+          <span>Save up to <strong>35%</strong> per order</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Main Content Area ================= -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-bg-glow"></div>
+      <div class="container hero-content">
+        
+        <!-- Live Badge -->
+        <div class="hero-badge">
+          <span class="badge-icon">⚡</span>
+          <span class="badge-text">Transparent Food Price Comparison Engine</span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="hero-title">
+          Why Pay More for the <br>
+          <span class="gradient-text">Exact Same Meal?</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Prices and delivery fees change drastically across apps. BiteWise aggregates and compares item costs, platform charges, and delivery fees side-by-side so you always pay the lowest price.
+        </p>
+
+        <!-- Search Bar -->
+        <form class="search-wrapper" id="search-form" onsubmit="return false;" role="search">
+          <div class="search-bar">
+            <div class="search-input-prefix">
+              <span class="search-icon">🔍</span>
+            </div>
+            <input 
+              type="text" 
+              id="search-input" 
+              class="search-input" 
+              placeholder="Search for a dish, restaurant, or cuisine (e.g. Biryani, Pizza, Burger)..."
+              autocomplete="off"
+              aria-label="Search food item"
+            >
+            <button type="button" id="search-btn" class="search-btn">
+              <span>Compare Prices</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Search Tags -->
+        <div class="quick-tags-section">
+          <span class="quick-tags-label">🔥 Trending Cravings:</span>
+          <div class="quick-tags-list">
+            <button type="button" class="tag-btn" data-tag="Biryani">
+              <span class="tag-emoji">🍗</span> Biryani
+            </button>
+            <button type="button" class="tag-btn" data-tag="Pizza">
+              <span class="tag-emoji">🍕</span> Pizza
+            </button>
+            <button type="button" class="tag-btn" data-tag="Burger">
+              <span class="tag-emoji">🍔</span> Burger
+            </button>
+            <button type="button" class="tag-btn" data-tag="Momos">
+              <span class="tag-emoji">🥟</span> Momos
+            </button>
+            <button type="button" class="tag-btn" data-tag="Pasta">
+              <span class="tag-emoji">🍝</span> Pasta
+            </button>
+            <button type="button" class="tag-btn" data-tag="Rolls">
+              <span class="tag-emoji">🌯</span> Rolls
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Platform Preview Strip -->
+        <div class="supported-platforms-strip" id="platforms">
+          <span class="platforms-label">Comparing across major food apps:</span>
+          <div class="platforms-badges">
+            <div class="platform-chip platform-zomato">
+              <span class="platform-dot"></span>
+              <strong>Zomato</strong>
+            </div>
+            <div class="platform-chip platform-swiggy">
+              <span class="platform-dot"></span>
+              <strong>Swiggy</strong>
+            </div>
+            <div class="platform-chip platform-eatsure">
+              <span class="platform-dot"></span>
+              <strong>EatSure</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Comparison Results Area -->
+    <section class="results-section container" id="results-section">
+      <div class="results-header">
+        <div class="results-heading-group">
+          <div class="results-title-badge">⚡ Real-time Comparison</div>
+          <h2 class="results-title">Available Food Options</h2>
+          <p class="results-count" id="results-count">Type a dish name to begin comparison</p>
+        </div>
+      </div>
+
+      <!-- Container where comparison cards will dynamically render -->
+      <div id="results-container" class="results-container">
+        <!-- Initial Empty State Placeholder -->
+        <div class="empty-state-card">
+          <div class="empty-state-illustration">
+            <div class="illustration-circle circle-1"></div>
+            <div class="illustration-circle circle-2"></div>
+            <div class="empty-icon">🍽️</div>
+          </div>
+          <h3 class="empty-state-title">Ready to find the cheapest food deal?</h3>
+          <p class="empty-state-text">
+            Search for any dish like <em>"Hyderabadi Biryani"</em>, <em>"Margherita Pizza"</em>, or <em>"Crispy Veg Burger"</em> above to view an instant side-by-side price breakdown.
+          </p>
+          <div class="empty-features-hint">
+            <div class="hint-item">
+              <span class="hint-icon">💰</span>
+              <span>Compares Item Price</span>
+            </div>
+            <div class="hint-divider">•</div>
+            <div class="hint-item">
+              <span class="hint-icon">🛵</span>
+              <span>Delivery Fee Breakdown</span>
+            </div>
+            <div class="hint-divider">•</div>
+            <div class="hint-item">
+              <span class="hint-icon">🏷️</span>
+              <span>Platform Charges Included</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-badge">Simple 3-Step Process</span>
+          <h2 class="section-title">How BiteWise Saves You Money</h2>
+          <p class="section-subtitle">Never overpay for your food again with our 100% transparent fee calculation.</p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon-bg">
+              <span class="step-icon">🔎</span>
+            </div>
+            <h3 class="step-title">Search Your Craving</h3>
+            <p class="step-desc">Enter any food dish or restaurant name in the search bar to query all available platform listings.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card featured-step">
+            <div class="step-badge">Core Engine</div>
+            <div class="step-number">02</div>
+            <div class="step-icon-bg">
+              <span class="step-icon">⚖️</span>
+            </div>
+            <h3 class="step-title">Instant Price Comparison</h3>
+            <p class="step-desc">BiteWise factors in base item price, surge delivery charges, and packaging fees to compute the true landed cost.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon-bg">
+              <span class="step-icon">🎉</span>
+            </div>
+            <h3 class="step-title">Order with Max Savings</h3>
+            <p class="step-desc">Click on the platform with the verified lowest total to place your order directly and keep your money in your pocket.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Highlights Section -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="features-box">
+          <div class="features-content">
+            <span class="section-badge">Why BiteWise?</span>
+            <h2 class="features-title">Designed to Stop Food App Hidden Costs</h2>
+            <p class="features-desc">
+              Food delivery apps often show lower menu prices but compensate with inflated delivery and platform fees. BiteWise brings complete transparency by comparing the <strong>final checkout total</strong>.
+            </p>
+            <div class="features-checklist">
+              <div class="check-item">
+                <span class="check-icon">✓</span>
+                <span>Zero bias — 100% objective price comparison</span>
+              </div>
+              <div class="check-item">
+                <span class="check-icon">✓</span>
+                <span>Includes delivery charges and platform fees</span>
+              </div>
+              <div class="check-item">
+                <span class="check-icon">✓</span>
+                <span>Instant visual highlight of the cheapest deal</span>
+              </div>
+            </div>
+          </div>
+          <div class="features-visual">
+            <div class="comparison-preview-card">
+              <div class="preview-header">
+                <span class="preview-tag">Live Comparison Example</span>
+                <span class="preview-dish">Butter Chicken with Naan</span>
+              </div>
+              <div class="preview-rows">
+                <div class="preview-row platform-row-zomato">
+                  <span class="p-name">Zomato</span>
+                  <span class="p-price">₹340</span>
+                </div>
+                <div class="preview-row platform-row-swiggy">
+                  <span class="p-name">Swiggy</span>
+                  <span class="p-price">₹365</span>
+                </div>
+                <div class="preview-row platform-row-eatsure winner-row">
+                  <span class="p-name">EatSure</span>
+                  <div class="p-price-group">
+                    <span class="p-badge">Cheapest</span>
+                    <span class="p-price win">₹295</span>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-footer">
+                <span class="save-pill">💰 Save ₹70 instantly</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Site Footer ================= -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <div class="logo-icon-wrapper">
+              <span class="logo-icon">🍔</span>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name text-white">Bite<span class="brand-accent">Wise</span></span>
+            </div>
+          </div>
+          <p class="footer-tagline">
+            BiteWise is an academic food-ordering price aggregator designed to help users identify the most cost-effective food delivery option across platforms.
+          </p>
+          <div class="footer-academic-badge">
+            🎓 College Mini Project (3rd Sem)
+          </div>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Navigation</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#platforms">Supported Platforms</a></li>
+              <li><a href="#features">Key Features</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">Platforms Compared</h4>
+            <ul class="footer-links">
+              <li><a href="https://www.zomato.com" target="_blank" rel="noopener">Zomato</a></li>
+              <li><a href="https://www.swiggy.com" target="_blank" rel="noopener">Swiggy</a></li>
+              <li><a href="https://www.eatsure.com" target="_blank" rel="noopener">EatSure</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">Project Architecture</h4>
+            <ul class="footer-links">
+              <li><span class="tech-tag">HTML5 Semantic</span></li>
+              <li><span class="tech-tag">Modern CSS3 System</span></li>
+              <li><span class="tech-tag">Vanilla JavaScript ES6</span></li>
+              <li><span class="tech-tag">Zero External Frameworks</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 BiteWise — Compare. Choose. Save. Built for college demonstration.</p>
+        <span class="footer-status-badge">
+          <span class="status-indicator"></span> System Online (Mock Engine)
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Entry Point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
