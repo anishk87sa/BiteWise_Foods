@@ -555,5 +555,60 @@ export const foodItems = [
         orderUrl: "https://magicpin.in"
       }
     ]
+  },
+  {
+    id: "dish-111",
+    name: "Paneer Butter Masala Combo with Naan",
+    category: "North Indian",
+    cuisine: "North Indian / Mughlai",
+    isVeg: true,
+    rating: 4.6,
+    ratingCount: 1420,
+    description: "Rich cottage cheese cooked in creamy tomato butter gravy, served with 2 freshly baked butter naans.",
+    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-011",
+      name: "Punjab Grill",
+      location: "Indiranagar, Bangalore",
+      distanceKm: 2.8
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 280,
+        deliveryCharge: 35,
+        platformFee: 5,
+        discount: 40,
+        estimatedDeliveryTime: "25 mins",
+        deliveryTimeMins: 25,
+        restaurantLocation: "Indiranagar, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 275,
+        deliveryCharge: 30,
+        platformFee: 5,
+        discount: 30,
+        estimatedDeliveryTime: "22 mins",
+        deliveryTimeMins: 22,
+        restaurantLocation: "Indiranagar, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "eatsure",
+        platformName: "EatSure",
+        foodPrice: 299,
+        deliveryCharge: 0,
+        platformFee: 0,
+        discount: 10,
+        estimatedDeliveryTime: "30 mins",
+        deliveryTimeMins: 30,
+        restaurantLocation: "Indiranagar, Bangalore",
+        orderUrl: "https://www.eatsure.com"
+      }
+    ]
   }
 ];

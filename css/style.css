@@ -569,11 +569,451 @@ button, input {
   font-weight: 500;
 }
 
-/* Results Placeholder Card */
+/* Results Placeholder & Comparison Container */
 .results-container {
   min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
+/* --------------------------------------------------------------------------
+   6.1 Food Comparison Card
+   -------------------------------------------------------------------------- */
+.food-comparison-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+  animation: fadeInUp 0.35s ease forwards;
+}
+
+.food-comparison-card:hover {
+  border-color: var(--primary-200);
+  box-shadow: var(--shadow-xl);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card Header: Image & Food Meta */
+.food-card-top {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.75rem;
+  padding: 1.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.food-card-image-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-height: 180px;
+  background-color: var(--bg-surface-alt);
+}
+
+.food-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.food-comparison-card:hover .food-card-img {
+  transform: scale(1.04);
+}
+
+/* Diet Veg/Non-Veg Badge */
+.diet-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.diet-icon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.veg-badge {
+  border: 1.5px solid #10b981;
+  color: #059669;
+}
+
+.veg-badge .diet-icon {
+  background-color: #10b981;
+}
+
+.non-veg-badge {
+  border: 1.5px solid #ef4444;
+  color: #dc2626;
+}
+
+.non-veg-badge .diet-icon {
+  background-color: #ef4444;
+}
+
+/* Food Details Content */
+.food-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.food-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.food-category-pill,
+.food-cuisine-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.food-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fef3c7;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.rating-star {
+  color: #f59e0b;
+  font-size: 0.85rem;
+}
+
+.rating-count {
+  color: #92400e;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+.food-card-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+}
+
+.food-card-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.food-restaurant-info {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+
+.restaurant-pin {
+  font-size: 0.95rem;
+}
+
+.restaurant-name {
+  color: var(--text-primary);
+}
+
+.restaurant-divider {
+  color: var(--text-subtle);
+}
+
+.restaurant-distance {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.card-savings-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--savings-50), #f0fdf4);
+  border: 1px solid var(--savings-100);
+  color: var(--savings-600);
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  box-shadow: 0 2px 6px var(--savings-glow);
+}
+
+.card-savings-banner.equal-pricing {
+  background: var(--bg-surface-alt);
+  border-color: var(--border-light);
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   6.2 Platform Price Comparison Grid
+   -------------------------------------------------------------------------- */
+.food-card-comparison-section {
+  padding: 1.5rem 1.75rem 1.75rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+}
+
+.comparison-strip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.strip-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+}
+
+.strip-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.platform-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.platform-col {
+  position: relative;
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: var(--transition-normal);
+}
+
+.platform-col:hover {
+  border-color: var(--primary-500);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.platform-col.platform-winner {
+  border: 2px solid var(--savings-500);
+  background: linear-gradient(180deg, #ffffff 0%, #f7fefb 100%);
+  box-shadow: 0 4px 18px var(--savings-glow);
+}
+
+.winner-ribbon {
+  position: absolute;
+  top: -12px;
+  right: 16px;
+  background: linear-gradient(135deg, var(--savings-500), var(--savings-600));
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  box-shadow: 0 2px 8px var(--savings-glow);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  z-index: 2;
+}
+
+.platform-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.platform-name-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+}
+
+.platform-bullet {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.delivery-time-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.fee-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.65rem 0;
+  border-top: 1px dashed var(--border-light);
+  border-bottom: 1px dashed var(--border-light);
+  font-size: 0.85rem;
+}
+
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fee-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.fee-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fee-value.text-free {
+  color: var(--savings-600);
+  font-weight: 700;
+}
+
+.fee-discount-row .fee-label,
+.fee-discount-row .fee-value {
+  color: var(--savings-600);
+  font-weight: 700;
+}
+
+.platform-total-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.total-label-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.total-caption {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+
+.total-amount {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.total-amount.total-winner-price {
+  color: var(--savings-600);
+}
+
+.platform-order-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-full);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.platform-order-cta:hover {
+  background-color: var(--primary-500);
+  color: #ffffff;
+  border-color: var(--primary-500);
+  transform: translateY(-2px);
+}
+
+.platform-order-cta.btn-winner {
+  background: linear-gradient(135deg, var(--savings-500), var(--savings-600));
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 2px 8px var(--savings-glow);
+}
+
+.platform-order-cta.btn-winner:hover {
+  background: linear-gradient(135deg, var(--savings-600), #047857);
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px var(--savings-glow);
+}
+
+.cta-arrow {
+  font-size: 0.95rem;
+  transition: transform var(--transition-fast);
+}
+
+.platform-order-cta:hover .cta-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   6.3 Empty States (Initial Welcome & No-Results Found)
+   -------------------------------------------------------------------------- */
 .empty-state-card {
   background-color: var(--bg-surface);
   border: 2px dashed var(--border-light);
@@ -669,6 +1109,98 @@ button, input {
 
 .hint-divider {
   color: var(--text-subtle);
+}
+
+/* No Results Specific Styling */
+.no-results-card {
+  border-color: #ffd8cc;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbf9 100%);
+}
+
+.no-results-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.no-results-pill {
+  background-color: var(--primary-50);
+  color: var(--primary-600);
+  border: 1px solid var(--primary-200);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+
+.search-suggestions-box {
+  margin: 1rem 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+.suggestions-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.suggestion-chip {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition-normal);
+}
+
+.suggestion-chip:hover {
+  border-color: var(--primary-500);
+  color: var(--primary-500);
+  background-color: var(--primary-50);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.clear-search-action-btn {
+  margin-top: 0.75rem;
+  background-color: var(--text-primary);
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.clear-search-action-btn:hover {
+  background-color: var(--primary-600);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 /* --------------------------------------------------------------------------
@@ -1184,6 +1716,42 @@ button, input {
     display: none;
   }
 
+  /* Responsive Comparison Cards */
+  .food-card-top {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .food-card-image-wrap {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  .food-card-comparison-section {
+    padding: 1.25rem;
+  }
+
+  .platform-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-total-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .total-label-group {
+    align-items: center;
+    text-align: center;
+  }
+
+  .platform-order-cta {
+    justify-content: center;
+    width: 100%;
+  }
+
   .footer-top {
     flex-direction: column;
     gap: 2rem;
@@ -1199,3 +1767,4 @@ button, input {
     align-items: flex-start;
   }
 }
+
