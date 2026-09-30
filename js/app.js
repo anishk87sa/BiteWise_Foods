@@ -11,6 +11,7 @@ import {
   renderNoResults, 
   renderInitialState 
 } from './modules/renderers.js';
+import { initSidebar } from './modules/sidebar.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // DOM Elements
@@ -124,6 +125,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (suggestionChip) {
       const query = suggestionChip.dataset.search || suggestionChip.textContent.trim();
       setSearchTerm(query);
+    }
+  });
+
+  // Initialize Glossy Sidebar
+  initSidebar({
+    foodItems,
+    onSelectRestaurant: (restaurantName) => {
+      setSearchTerm(restaurantName);
     }
   });
 

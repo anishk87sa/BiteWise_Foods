@@ -15,19 +15,456 @@
 </head>
 <body>
 
-  <!-- ================= Site Header & Navbar ================= -->
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="brand-logo" aria-label="BiteWise Home">
-        <div class="logo-icon-wrapper">
+  <!-- ================= Glossy Sidebar Overlay & Drawer ================= -->
+  <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <aside id="glossy-sidebar" class="glossy-sidebar" aria-label="Main Navigation & Features Sidebar" aria-hidden="true">
+    <!-- Glossy Specular Reflection Sheen Layer -->
+    <div class="sidebar-gloss-shine" aria-hidden="true"></div>
+
+    <!-- 1. Header with Brand & Close Button -->
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="logo-icon-wrapper small">
           <span class="logo-icon">🍔</span>
           <span class="logo-sparkle">✨</span>
         </div>
         <div class="brand-text">
           <span class="brand-name">Bite<span class="brand-accent">Wise</span></span>
-          <span class="brand-tagline">Compare. Choose. Save.</span>
+          <span class="sidebar-tagline-mini">Smart Price Engine</span>
         </div>
-      </a>
+      </div>
+      <button id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close Sidebar" title="Close Sidebar (Esc)">
+        <span class="close-icon">&times;</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Content in Sidebar -->
+    <div class="sidebar-scrollable-content">
+
+      <!-- 2. Tagline: "Save More" Banner Card -->
+      <div class="sidebar-tagline-card">
+        <div class="tagline-shine-particle" aria-hidden="true"></div>
+        <div class="tagline-badge-row">
+          <span class="tagline-sparkle">✨</span>
+          <span class="tagline-badge-pill">TAGLINE</span>
+          <span class="tagline-pill-highlight">SAVE MORE</span>
+        </div>
+        <h3 class="tagline-headline">Save More On Every Craving</h3>
+        <p class="tagline-desc">
+          Compare real menu prices, surge delivery fees, and platform surcharges across <strong>Zomato, Swiggy &amp; EatSure</strong> side-by-side.
+        </p>
+        <div class="tagline-metrics">
+          <div class="tagline-stat-chip">
+            <span class="stat-dot"></span>
+            <span>Up to <strong>35% Lower</strong> Cost</span>
+          </div>
+          <div class="tagline-stat-chip">
+            <span class="stat-icon">⚡</span>
+            <span>Zero Hidden Fees</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Location Selector Section -->
+      <div class="sidebar-section location-section">
+        <div class="section-label-row">
+          <span class="section-label-icon">📍</span>
+          <span class="section-label-text">Delivery Location</span>
+          <span class="location-live-dot" title="Active Area"></span>
+        </div>
+        <div class="sidebar-location-box">
+          <div class="location-select-wrap">
+            <span class="loc-pin">📍</span>
+            <select id="sidebar-location-select" class="sidebar-location-select" aria-label="Change delivery location">
+              <option value="Indiranagar, Bangalore" selected>Indiranagar, Bangalore</option>
+              <option value="Koramangala, Bangalore">Koramangala, Bangalore</option>
+              <option value="HSR Layout, Bangalore">HSR Layout, Bangalore</option>
+              <option value="BTM Layout, Bangalore">BTM Layout, Bangalore</option>
+              <option value="Whitefield, Bangalore">Whitefield, Bangalore</option>
+              <option value="Bellandur, Bangalore">Bellandur, Bangalore</option>
+              <option value="Jayanagar, Bangalore">Jayanagar, Bangalore</option>
+              <option value="MG Road, Bangalore">MG Road, Bangalore</option>
+              <option value="Domlur, Bangalore">Domlur, Bangalore</option>
+            </select>
+            <span class="loc-dropdown-arrow">&#9662;</span>
+          </div>
+          <span class="location-sub-hint">Real-time distance and delivery fees dynamically adapt</span>
+        </div>
+      </div>
+
+      <!-- 4. Profile & Auth (Log Out / Log In) Section -->
+      <div class="sidebar-section profile-section">
+        <div class="section-label-row">
+          <span class="section-label-icon">👤</span>
+          <span class="section-label-text">User Profile</span>
+        </div>
+
+        <div class="sidebar-profile-card" id="sidebar-profile-card">
+          <div class="profile-header-row">
+            <div class="profile-avatar-container">
+              <div class="profile-avatar" id="profile-avatar">👨‍💻</div>
+              <span class="profile-status-indicator online" id="profile-status-dot" title="Online"></span>
+            </div>
+            <div class="profile-identity">
+              <div class="profile-name-row">
+                <h4 class="profile-name" id="profile-name">Alex Morgan</h4>
+              </div>
+              <span class="profile-email" id="profile-email">alex@bitewise.com</span>
+              <span class="profile-badge" id="profile-badge">⭐ Gold Member</span>
+            </div>
+          </div>
+          <div class="profile-savings-row">
+            <span class="profile-savings-pill" id="profile-savings">
+              <span class="savings-cash-icon">💰</span> Saved &#8377;1,420 this month
+            </span>
+          </div>
+        </div>
+
+        <!-- Auth Action Buttons (Log Out / Log In) -->
+        <div class="auth-action-box">
+          <button type="button" id="auth-logout-btn" class="auth-btn btn-logout" aria-label="Log Out of BiteWise">
+            <span class="auth-btn-icon">🚪</span>
+            <span class="auth-btn-label">Log Out</span>
+          </button>
+          <button type="button" id="auth-login-btn" class="auth-btn btn-login" aria-label="Log In to BiteWise" style="display: none;">
+            <span class="auth-btn-icon">🔐</span>
+            <span class="auth-btn-label">Log In / Sign Up</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. Navigation Links (Shows all options in the navbar) -->
+      <div class="sidebar-section nav-section">
+        <div class="section-label-row">
+          <span class="section-label-icon">🧭</span>
+          <span class="section-label-text">Explore BiteWise</span>
+        </div>
+        <nav class="sidebar-nav-menu" aria-label="Sidebar Navigation">
+          <ul class="sidebar-nav-list">
+            <li>
+              <a href="index.html" class="sidebar-nav-item active">
+                <div class="nav-item-left">
+                  <span class="sidebar-nav-icon">🏠</span>
+                  <div class="nav-item-texts">
+                    <span class="sidebar-nav-title">Home</span>
+                    <span class="sidebar-nav-sub">Start price comparison</span>
+                  </div>
+                </div>
+                <span class="sidebar-nav-arrow">&rsaquo;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#how-it-works" class="sidebar-nav-item">
+                <div class="nav-item-left">
+                  <span class="sidebar-nav-icon">⚙️</span>
+                  <div class="nav-item-texts">
+                    <span class="sidebar-nav-title">How It Works</span>
+                    <span class="sidebar-nav-sub">Transparent 3-step engine</span>
+                  </div>
+                </div>
+                <span class="sidebar-nav-arrow">&rsaquo;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#platforms" class="sidebar-nav-item">
+                <div class="nav-item-left">
+                  <span class="sidebar-nav-icon">📱</span>
+                  <div class="nav-item-texts">
+                    <span class="sidebar-nav-title">Platforms</span>
+                    <span class="sidebar-nav-sub">Zomato &bull; Swiggy &bull; EatSure</span>
+                  </div>
+                </div>
+                <span class="sidebar-nav-arrow">&rsaquo;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#features" class="sidebar-nav-item">
+                <div class="nav-item-left">
+                  <span class="sidebar-nav-icon">✨</span>
+                  <div class="nav-item-texts">
+                    <span class="sidebar-nav-title">Features</span>
+                    <span class="sidebar-nav-sub">Cheapest deal highlights</span>
+                  </div>
+                </div>
+                <span class="sidebar-nav-arrow">&rsaquo;</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- 6. Restaurants Available Section -->
+      <div class="sidebar-section restaurants-section">
+        <div class="section-label-row">
+          <div class="label-with-icon">
+            <span class="section-label-icon">🍽️</span>
+            <span class="section-label-text">Restaurants Available</span>
+          </div>
+          <span class="restaurants-count-badge" id="restaurants-count-badge">20 Kitchens</span>
+        </div>
+        <p class="restaurants-section-sub">Select any partner restaurant to compare live pricing:</p>
+        
+        <!-- Live filter for restaurants -->
+        <div class="sidebar-rest-search-box">
+          <span class="rest-search-glyph">🔍</span>
+          <input 
+            type="text" 
+            id="sidebar-rest-filter" 
+            class="sidebar-rest-filter-input" 
+            placeholder="Search 20+ restaurants..." 
+            aria-label="Filter available restaurants"
+          >
+        </div>
+
+        <!-- Rendered list of restaurants -->
+        <div class="sidebar-restaurants-grid" id="sidebar-restaurants-list">
+          <!-- Populated dynamically by sidebar.js -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 7. Glossy Sidebar Footer -->
+    <div class="sidebar-footer">
+      <div class="footer-system-status">
+        <span class="status-live-pulse"></span>
+        <span class="footer-status-text">BiteWise Aggregator Active</span>
+      </div>
+      <div class="footer-save-more-tag">Save More ⚡</div>
+    </div>
+  </aside>
+
+  <!-- ================= Glossy Auth / Login Modal ================= -->
+  <div id="auth-modal" class="auth-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-headline">
+    <div class="auth-modal-card">
+      <div class="auth-modal-header">
+        <div class="modal-brand-tag">
+          <span class="modal-icon">🔐</span>
+          <h3 class="modal-title" id="modal-headline">Sign In to BiteWise</h3>
+        </div>
+        <button id="auth-modal-close" class="modal-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn active" id="auth-tab-login" role="tab" aria-selected="true" aria-controls="auth-login-panel">
+          <span>Log In</span>
+        </button>
+        <button type="button" class="auth-tab-btn" id="auth-tab-signup" role="tab" aria-selected="false" aria-controls="auth-signup-panel">
+          <span>Create Account</span>
+        </button>
+      </div>
+
+      <!-- Glossy Alert Box for Credential Errors / Status -->
+      <div id="auth-alert" class="auth-alert" style="display: none;" role="alert">
+        <span class="auth-alert-icon" id="auth-alert-icon">⚠️</span>
+        <span class="auth-alert-text" id="auth-alert-text"></span>
+      </div>
+
+      <!-- 1. Log In Tab Panel -->
+      <div id="auth-login-panel" class="auth-tab-panel active" role="tabpanel" aria-labelledby="auth-tab-login">
+        <!-- Quick Demo Credentials Bar -->
+        <div class="demo-credentials-box">
+          <div class="demo-cred-header">
+            <span class="demo-cred-icon">⚡</span>
+            <span class="demo-cred-label">Instant Demo Credentials:</span>
+          </div>
+          <div class="demo-cred-chips">
+            <button type="button" class="demo-cred-chip" data-email="alex@bitewise.com" data-password="alex123" title="Click to autofill Alex Morgan's credentials">
+              <span class="cred-chip-avatar">👨‍💻</span>
+              <span class="cred-chip-name">Alex</span>
+              <span class="cred-chip-code">alex@bitewise.com &bull; alex123</span>
+            </button>
+            <button type="button" class="demo-cred-chip" data-email="priya@bitewise.com" data-password="priya123" title="Click to autofill Priya Sharma's credentials">
+              <span class="cred-chip-avatar">👩‍💼</span>
+              <span class="cred-chip-name">Priya</span>
+              <span class="cred-chip-code">priya@bitewise.com &bull; priya123</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="auth-login-form" class="auth-modal-form" novalidate>
+          <div class="modal-input-group">
+            <label for="login-email" class="modal-label">Email or Username</label>
+            <div class="modal-input-wrap">
+              <span class="input-glyph">✉️</span>
+              <input 
+                type="email" 
+                id="login-email" 
+                class="modal-input" 
+                placeholder="alex@bitewise.com" 
+                autocomplete="username" 
+                required
+              >
+            </div>
+          </div>
+
+          <div class="modal-input-group">
+            <div class="label-with-action">
+              <label for="login-password" class="modal-label">Password</label>
+              <button type="button" class="auth-forgot-link" id="auth-forgot-btn">Demo Password?</button>
+            </div>
+            <div class="modal-input-wrap">
+              <span class="input-glyph">🔑</span>
+              <input 
+                type="password" 
+                id="login-password" 
+                class="modal-input" 
+                placeholder="Enter password (e.g. alex123)" 
+                autocomplete="current-password" 
+                required
+              >
+              <button type="button" class="toggle-password-btn" id="login-toggle-pwd" aria-label="Toggle password visibility">
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-options-row">
+            <label class="remember-checkbox-label">
+              <input type="checkbox" id="login-remember" checked>
+              <span>Keep me signed in</span>
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="modal-submit-btn" id="login-submit-btn">
+              <span>Sign In to BiteWise</span>
+              <span class="btn-arrow">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="auth-switch-footer">
+            <span>New to BiteWise?</span>
+            <button type="button" class="auth-switch-link" id="switch-to-signup">Create a free account</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. Sign Up Tab Panel -->
+      <div id="auth-signup-panel" class="auth-tab-panel" style="display: none;" role="tabpanel" aria-labelledby="auth-tab-signup">
+        <p class="modal-subtext">Create an account to track your food savings, view deals, and compare real prices.</p>
+        <form id="auth-signup-form" class="auth-modal-form" novalidate>
+          <div class="modal-input-group">
+            <label for="signup-name" class="modal-label">Full Name</label>
+            <div class="modal-input-wrap">
+              <span class="input-glyph">👤</span>
+              <input 
+                type="text" 
+                id="signup-name" 
+                class="modal-input" 
+                placeholder="e.g. Rahul Verma" 
+                autocomplete="name" 
+                required
+              >
+            </div>
+          </div>
+
+          <div class="modal-input-group">
+            <label for="signup-email" class="modal-label">Email Address</label>
+            <div class="modal-input-wrap">
+              <span class="input-glyph">✉️</span>
+              <input 
+                type="email" 
+                id="signup-email" 
+                class="modal-input" 
+                placeholder="e.g. rahul@example.com" 
+                autocomplete="email" 
+                required
+              >
+            </div>
+          </div>
+
+          <div class="modal-input-group">
+            <label for="signup-password" class="modal-label">Create Password</label>
+            <div class="modal-input-wrap">
+              <span class="input-glyph">🔑</span>
+              <input 
+                type="password" 
+                id="signup-password" 
+                class="modal-input" 
+                placeholder="At least 6 characters" 
+                autocomplete="new-password" 
+                minlength="6"
+                required
+              >
+              <button type="button" class="toggle-password-btn" id="signup-toggle-pwd" aria-label="Toggle password visibility">
+                👁️
+              </button>
+            </div>
+            <!-- Live Password Strength Meter -->
+            <div class="password-strength-container" id="password-strength-container" style="display: none;">
+              <div class="strength-track">
+                <div class="strength-bar" id="strength-bar"></div>
+              </div>
+              <span class="strength-label" id="strength-label">Enter password</span>
+            </div>
+          </div>
+
+          <div class="modal-input-group">
+            <label for="signup-confirm-password" class="modal-label">Confirm Password</label>
+            <div class="modal-input-wrap">
+              <span class="input-glyph">🔒</span>
+              <input 
+                type="password" 
+                id="signup-confirm-password" 
+                class="modal-input" 
+                placeholder="Re-enter password" 
+                autocomplete="new-password" 
+                required
+              >
+              <button type="button" class="toggle-password-btn" id="signup-confirm-toggle-pwd" aria-label="Toggle password visibility">
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="modal-submit-btn" id="signup-submit-btn">
+              <span>Create Account &amp; Sign In</span>
+              <span class="btn-arrow">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="auth-switch-footer">
+            <span>Already have an account?</span>
+            <button type="button" class="auth-switch-link" id="switch-to-login">Log in here</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Glossy Floating Toast Notification -->
+  <div id="sidebar-toast" class="sidebar-toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= Site Header & Navbar ================= -->
+  <header class="site-header">
+    <div class="container navbar">
+      <div class="nav-left-group">
+        <!-- Glossy Sidebar Toggle Button -->
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Open Sidebar Menu" aria-expanded="false" title="Open Navigation &amp; Restaurants Sidebar">
+          <div class="hamburger-icon">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+          </div>
+          <span class="sidebar-btn-label">Menu</span>
+        </button>
+
+        <a href="index.html" class="brand-logo" aria-label="BiteWise Home">
+          <div class="logo-icon-wrapper">
+            <span class="logo-icon">🍔</span>
+            <span class="logo-sparkle">✨</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Bite<span class="brand-accent">Wise</span></span>
+            <span class="brand-tagline">Compare. Choose. Save.</span>
+          </div>
+        </a>
+      </div>
 
       <nav class="nav-menu" aria-label="Main Navigation">
         <ul class="nav-links">
@@ -43,6 +480,10 @@
           <span class="savings-dot"></span>
           <span>Save up to <strong>35%</strong> per order</span>
         </div>
+        <button type="button" id="nav-auth-btn" class="nav-auth-btn" aria-label="Account">
+          <span class="nav-auth-icon">🔐</span>
+          <span class="nav-auth-label">Sign In</span>
+        </button>
       </div>
     </div>
   </header>
