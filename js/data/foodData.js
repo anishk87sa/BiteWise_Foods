@@ -610,5 +610,500 @@ export const foodItems = [
         orderUrl: "https://www.eatsure.com"
       }
     ]
+  },
+  {
+    id: "dish-112",
+    name: "Spicy Tandoori Chicken Pizza",
+    category: "Pizza",
+    cuisine: "Italian-Indian Fusion",
+    isVeg: false,
+    rating: 4.5,
+    ratingCount: 2340,
+    description: "Smoky tandoori chicken, caramelized onions, bell peppers, and paneer on a spiced red sauce base with mozzarella.",
+    image: "https://images.unsplash.com/photo-1535920527894-b400006f5ffb?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-012",
+      name: "Pizza Hut",
+      location: "Whitefield, Bangalore",
+      distanceKm: 4.2
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 449,
+        deliveryCharge: 50,
+        platformFee: 7,
+        discount: 60,
+        estimatedDeliveryTime: "35 mins",
+        deliveryTimeMins: 35,
+        restaurantLocation: "Whitefield, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 459,
+        deliveryCharge: 40,
+        platformFee: 6,
+        discount: 50,
+        estimatedDeliveryTime: "30 mins",
+        deliveryTimeMins: 30,
+        restaurantLocation: "Whitefield, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "magicpin",
+        platformName: "Magicpin",
+        foodPrice: 439,
+        deliveryCharge: 30,
+        platformFee: 5,
+        discount: 0,
+        estimatedDeliveryTime: "40 mins",
+        deliveryTimeMins: 40,
+        restaurantLocation: "Whitefield, Bangalore",
+        orderUrl: "https://magicpin.in"
+      }
+    ]
+  },
+  {
+    id: "dish-113",
+    name: "Non-Veg Supreme Pizza",
+    category: "Pizza",
+    cuisine: "Italian",
+    isVeg: false,
+    rating: 4.6,
+    ratingCount: 2890,
+    description: "Loaded with BBQ chicken, pork sausage, pepperoni, bacon, onions, and mozzarella on a signature tomato base.",
+    image: "https://images.unsplash.com/photo-1628840042765-356cda07f4ee?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-013",
+      name: "Chicago Pizza Pie",
+      location: "Domlur, Bangalore",
+      distanceKm: 2.3
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 469,
+        deliveryCharge: 45,
+        platformFee: 7,
+        discount: 45,
+        estimatedDeliveryTime: "32 mins",
+        deliveryTimeMins: 32,
+        restaurantLocation: "Domlur, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 479,
+        deliveryCharge: 35,
+        platformFee: 6,
+        discount: 35,
+        estimatedDeliveryTime: "28 mins",
+        deliveryTimeMins: 28,
+        restaurantLocation: "Domlur, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "eatsure",
+        platformName: "EatSure",
+        foodPrice: 449,
+        deliveryCharge: 0,
+        platformFee: 0,
+        discount: 20,
+        estimatedDeliveryTime: "35 mins",
+        deliveryTimeMins: 35,
+        restaurantLocation: "Domlur, Bangalore",
+        orderUrl: "https://www.eatsure.com"
+      }
+    ]
+  },
+  {
+    id: "dish-114",
+    name: "Paneer & Corn Deluxe Pizza",
+    category: "Pizza",
+    cuisine: "Italian",
+    isVeg: true,
+    rating: 4.4,
+    ratingCount: 1760,
+    description: "Creamy corn kernels, paneer cubes, fresh mushrooms, and colored capsicums topped with extra cheese.",
+    image: "https://images.unsplash.com/photo-1571407-918b36231a19?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-014",
+      name: "Jumbo's Pizza",
+      location: "Sadashivanagar, Bangalore",
+      distanceKm: 3.5
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 379,
+        deliveryCharge: 40,
+        platformFee: 6,
+        discount: 40,
+        estimatedDeliveryTime: "30 mins",
+        deliveryTimeMins: 30,
+        restaurantLocation: "Sadashivanagar, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 389,
+        deliveryCharge: 35,
+        platformFee: 5,
+        discount: 30,
+        estimatedDeliveryTime: "26 mins",
+        deliveryTimeMins: 26,
+        restaurantLocation: "Sadashivanagar, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "magicpin",
+        platformName: "Magicpin",
+        foodPrice: 349,
+        deliveryCharge: 30,
+        platformFee: 4,
+        discount: 15,
+        estimatedDeliveryTime: "32 mins",
+        deliveryTimeMins: 32,
+        restaurantLocation: "Sadashivanagar, Bangalore",
+        orderUrl: "https://magicpin.in"
+      }
+    ]
+  },
+  {
+    id: "dish-115",
+    name: "Classic Chicken Tikka Burger",
+    category: "Burger",
+    cuisine: "Indian Fusion",
+    isVeg: false,
+    rating: 4.5,
+    ratingCount: 2110,
+    description: "Grilled marinated chicken tikka patty with cucumber, tomato, and mint yogurt sauce in a sesame bun.",
+    image: "https://images.unsplash.com/photo-1585238341710-4913a4ef9d6e?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-015",
+      name: "Theobroma Cacao",
+      location: "Jayanagar, Bangalore",
+      distanceKm: 2.6
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 279,
+        deliveryCharge: 35,
+        platformFee: 5,
+        discount: 35,
+        estimatedDeliveryTime: "25 mins",
+        deliveryTimeMins: 25,
+        restaurantLocation: "Jayanagar, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 289,
+        deliveryCharge: 30,
+        platformFee: 5,
+        discount: 40,
+        estimatedDeliveryTime: "21 mins",
+        deliveryTimeMins: 21,
+        restaurantLocation: "Jayanagar, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "eatsure",
+        platformName: "EatSure",
+        foodPrice: 259,
+        deliveryCharge: 0,
+        platformFee: 0,
+        discount: 0,
+        estimatedDeliveryTime: "28 mins",
+        deliveryTimeMins: 28,
+        restaurantLocation: "Jayanagar, Bangalore",
+        orderUrl: "https://www.eatsure.com"
+      }
+    ]
+  },
+  {
+    id: "dish-116",
+    name: "Double Cheese & Bacon Burger",
+    category: "Burger",
+    cuisine: "American / Fast Food",
+    isVeg: false,
+    rating: 4.4,
+    ratingCount: 1950,
+    description: "Juicy beef patty stacked with double melted cheddar cheese, crispy bacon strips, and special sauce.",
+    image: "https://images.unsplash.com/photo-1561758033-d89a0ad1d128?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-016",
+      name: "Byg Byg Burger",
+      location: "MG Road, Bangalore",
+      distanceKm: 1.2
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 349,
+        deliveryCharge: 30,
+        platformFee: 5,
+        discount: 30,
+        estimatedDeliveryTime: "20 mins",
+        deliveryTimeMins: 20,
+        restaurantLocation: "MG Road, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 359,
+        deliveryCharge: 25,
+        platformFee: 4,
+        discount: 50,
+        estimatedDeliveryTime: "18 mins",
+        deliveryTimeMins: 18,
+        restaurantLocation: "MG Road, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "magicpin",
+        platformName: "Magicpin",
+        foodPrice: 329,
+        deliveryCharge: 20,
+        platformFee: 3,
+        discount: 10,
+        estimatedDeliveryTime: "22 mins",
+        deliveryTimeMins: 22,
+        restaurantLocation: "MG Road, Bangalore",
+        orderUrl: "https://magicpin.in"
+      }
+    ]
+  },
+  {
+    id: "dish-117",
+    name: "Paneer Masala Veg Burger",
+    category: "Burger",
+    cuisine: "Indian Fusion",
+    isVeg: true,
+    rating: 4.3,
+    ratingCount: 1320,
+    description: "Crispy paneer fritter patty with green chutney, sliced cucumber, and tomato in a soft brioche bun.",
+    image: "https://images.unsplash.com/photo-1571115764595-644a262f30b7?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-017",
+      name: "Meals on Cloud",
+      location: "Bellandur, Bangalore",
+      distanceKm: 3.8
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 219,
+        deliveryCharge: 45,
+        platformFee: 6,
+        discount: 25,
+        estimatedDeliveryTime: "32 mins",
+        deliveryTimeMins: 32,
+        restaurantLocation: "Bellandur, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 229,
+        deliveryCharge: 40,
+        platformFee: 5,
+        discount: 35,
+        estimatedDeliveryTime: "28 mins",
+        deliveryTimeMins: 28,
+        restaurantLocation: "Bellandur, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "eatsure",
+        platformName: "EatSure",
+        foodPrice: 199,
+        deliveryCharge: 0,
+        platformFee: 0,
+        discount: 10,
+        estimatedDeliveryTime: "35 mins",
+        deliveryTimeMins: 35,
+        restaurantLocation: "Bellandur, Bangalore",
+        orderUrl: "https://www.eatsure.com"
+      }
+    ]
+  },
+  {
+    id: "dish-118",
+    name: "Triple Delight Mega Burger",
+    category: "Burger",
+    cuisine: "American / Fast Food",
+    isVeg: false,
+    rating: 4.6,
+    ratingCount: 2780,
+    description: "Towering burger with triple beef patties, triple cheddar, lettuce, tomato, pickles, onions, and special BBQ sauce.",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-018",
+      name: "Smoke House Deli",
+      location: "Indra Nagar, Bangalore",
+      distanceKm: 3.2
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 399,
+        deliveryCharge: 40,
+        platformFee: 6,
+        discount: 40,
+        estimatedDeliveryTime: "28 mins",
+        deliveryTimeMins: 28,
+        restaurantLocation: "Indra Nagar, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 409,
+        deliveryCharge: 35,
+        platformFee: 5,
+        discount: 30,
+        estimatedDeliveryTime: "24 mins",
+        deliveryTimeMins: 24,
+        restaurantLocation: "Indra Nagar, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "magicpin",
+        platformName: "Magicpin",
+        foodPrice: 379,
+        deliveryCharge: 30,
+        platformFee: 4,
+        discount: 0,
+        estimatedDeliveryTime: "32 mins",
+        deliveryTimeMins: 32,
+        restaurantLocation: "Indra Nagar, Bangalore",
+        orderUrl: "https://magicpin.in"
+      }
+    ]
+  },
+  {
+    id: "dish-119",
+    name: "BBQ Chicken & Mushroom Pizza",
+    category: "Pizza",
+    cuisine: "Italian",
+    isVeg: false,
+    rating: 4.5,
+    ratingCount: 2010,
+    description: "Smoky BBQ sauce base with grilled chicken chunks, sautéed mushrooms, red onions, and mozzarella cheese.",
+    image: "https://images.unsplash.com/photo-1503050487149-e64b2ba09ee1?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-019",
+      name: "Craft Pizzeria",
+      location: "Cunningham Road, Bangalore",
+      distanceKm: 2.8
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 419,
+        deliveryCharge: 40,
+        platformFee: 6,
+        discount: 35,
+        estimatedDeliveryTime: "30 mins",
+        deliveryTimeMins: 30,
+        restaurantLocation: "Cunningham Road, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 429,
+        deliveryCharge: 35,
+        platformFee: 5,
+        discount: 45,
+        estimatedDeliveryTime: "26 mins",
+        deliveryTimeMins: 26,
+        restaurantLocation: "Cunningham Road, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "eatsure",
+        platformName: "EatSure",
+        foodPrice: 399,
+        deliveryCharge: 0,
+        platformFee: 0,
+        discount: 15,
+        estimatedDeliveryTime: "33 mins",
+        deliveryTimeMins: 33,
+        restaurantLocation: "Cunningham Road, Bangalore",
+        orderUrl: "https://www.eatsure.com"
+      }
+    ]
+  },
+  {
+    id: "dish-120",
+    name: "Spicy Peri Peri Chicken Burger",
+    category: "Burger",
+    cuisine: "Portuguese-Indian Fusion",
+    isVeg: false,
+    rating: 4.4,
+    ratingCount: 1680,
+    description: "Fiery peri peri marinated chicken breast with coleslaw, chili mayo, and crispy fried onions.",
+    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&auto=format&fit=crop&q=80",
+    restaurant: {
+      id: "rest-020",
+      name: "Nando's Peri-Peri",
+      location: "Phoenix Mall, Bangalore",
+      distanceKm: 4.5
+    },
+    platforms: [
+      {
+        platformId: "zomato",
+        platformName: "Zomato",
+        foodPrice: 319,
+        deliveryCharge: 50,
+        platformFee: 7,
+        discount: 40,
+        estimatedDeliveryTime: "35 mins",
+        deliveryTimeMins: 35,
+        restaurantLocation: "Phoenix Mall, Bangalore",
+        orderUrl: "https://www.zomato.com"
+      },
+      {
+        platformId: "swiggy",
+        platformName: "Swiggy",
+        foodPrice: 329,
+        deliveryCharge: 45,
+        platformFee: 6,
+        discount: 50,
+        estimatedDeliveryTime: "30 mins",
+        deliveryTimeMins: 30,
+        restaurantLocation: "Phoenix Mall, Bangalore",
+        orderUrl: "https://www.swiggy.com"
+      },
+      {
+        platformId: "magicpin",
+        platformName: "Magicpin",
+        foodPrice: 299,
+        deliveryCharge: 35,
+        platformFee: 5,
+        discount: 20,
+        estimatedDeliveryTime: "38 mins",
+        deliveryTimeMins: 38,
+        restaurantLocation: "Phoenix Mall, Bangalore",
+        orderUrl: "https://magicpin.in"
+      }
+    ]
   }
 ];
