@@ -1,7 +1,8 @@
 /**
  * BiteWise — Compare. Choose. Save.
  * Main Application Entry Point
- * Coordinates search engine, event listeners, and UI rendering.
+ * Coordinates search engine, Swiggy Builder API backend synchronization,
+ * event listeners, and UI rendering.
  */
 
 import { foodItems } from './data/foodData.js';
@@ -28,14 +29,27 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+  let searchDebounceTimer = null;
+  let activeSearchId = 0;
+
   /**
-   * Executes search logic and dynamically updates UI.
+   * Get active delivery location from localStorage or default.
+   */
+  function getCurrentLocation() {
+    return localStorage.getItem('bitewise_location') || 'Indiranagar, Bangalore';
+  }
+
+  /**
+   * Executes search logic and dynamically updates UI with multi-platform comparisons
+   * including live Swiggy Builder API responses.
+   * 
    * @param {string} query 
    * @param {boolean} shouldScroll 
    */
   function executeSearch(query = '', shouldScroll = false) {
     const rawQuery = query || '';
     const trimmedQuery = rawQuery.trim();
+    const searchId = ++activeSearchId;
 
     // 1. Handle Empty Search
     if (!trimmedQuery) {
@@ -46,27 +60,78 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // 2. Perform Case-Insensitive Multi-Field Search
-    const matchingItems = searchFood(trimmedQuery, foodItems);
-
-    // 3. Render Results or No-Results State
-    if (matchingItems.length > 0) {
-      resultsContainer.innerHTML = renderFoodCards(matchingItems);
+    // 2. Perform Immediate Client-Side Search (Instant Feedback)
+    const localMatches = searchFood(trimmedQuery, foodItems);
+    if (localMatches.length > 0) {
+      resultsContainer.innerHTML = renderFoodCards(localMatches);
       if (resultsCount) {
-        const plural = matchingItems.length === 1 ? 'option' : 'options';
-        resultsCount.textContent = `Found ${matchingItems.length} food ${plural} matching "${trimmedQuery}"`;
+        const plural = localMatches.length === 1 ? 'option' : 'options';
+        resultsCount.innerHTML = `Found ${localMatches.length} food ${plural} matching "<strong>${trimmedQuery}</strong>" <span class="swiggy-loading-dot" title="Checking Swiggy live pricing...">⚡</span>`;
       }
     } else {
       resultsContainer.innerHTML = renderNoResults(trimmedQuery);
       if (resultsCount) {
-        resultsCount.textContent = `0 results found for "${trimmedQuery}"`;
+        resultsCount.textContent = `Searching platforms for "${trimmedQuery}"...`;
       }
     }
 
-    // Optional smooth scroll to results section
     if (shouldScroll && resultsSection) {
       resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+
+    // 3. Query Backend API with Swiggy Builder Integration
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(async () => {
+      const location = getCurrentLocation();
+      try {
+        const response = await fetch(`/api/search?query=${encodeURIComponent(trimmedQuery)}&location=${encodeURIComponent(location)}`);
+        if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+        const data = await response.json();
+
+        // Check if query is still the latest user query
+        if (searchId !== activeSearchId || searchInput.value.trim() !== trimmedQuery) {
+          return;
+        }
+
+        const items = data.restaurants && data.restaurants.length > 0 ? data.restaurants : localMatches;
+
+        if (items.length > 0) {
+          resultsContainer.innerHTML = renderFoodCards(items);
+          if (resultsCount) {
+            const plural = items.length === 1 ? 'option' : 'options';
+            let swiggyBadge = '';
+            
+            // Build statuses for all providers
+            let activeProviders = [];
+            if (data.providers) {
+              if (data.providers.swiggy && data.providers.swiggy.success) activeProviders.push('🟢 Swiggy');
+              if (data.providers.yelp && data.providers.yelp.success) activeProviders.push('🟢 Yelp');
+              if (data.providers.foursquare && data.providers.foursquare.success) activeProviders.push('🟢 Foursquare');
+            }
+            
+            if (activeProviders.length > 0) {
+              swiggyBadge = `<span class="swiggy-status-pill connected" title="Connected via Providers: ${activeProviders.join(', ')}">Live: ${activeProviders.join(', ')}</span>`;
+            } else {
+              swiggyBadge = `<span class="swiggy-status-pill offline" title="Live prices offline">⚡ Catalog Mode</span>`;
+            }
+
+            resultsCount.innerHTML = `Found ${items.length} food ${plural} matching "<strong>${trimmedQuery}</strong>" ${swiggyBadge}`;
+          }
+        } else {
+          resultsContainer.innerHTML = renderNoResults(trimmedQuery);
+          if (resultsCount) {
+            resultsCount.textContent = `0 results found for "${trimmedQuery}" across platforms`;
+          }
+        }
+      } catch (err) {
+        // Graceful resilience: local matches remain displayed
+        console.warn('[BiteWise Backend] Fallback to client dataset:', err.message);
+        if (localMatches.length > 0 && resultsCount) {
+          const plural = localMatches.length === 1 ? 'option' : 'options';
+          resultsCount.innerHTML = `Found ${localMatches.length} food ${plural} matching "<strong>${trimmedQuery}</strong>" <span class="swiggy-status-pill offline">Catalog Mode</span>`;
+        }
+      }
+    }, 280);
   }
 
   /**
@@ -136,5 +201,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  console.log(`BiteWise initialized with ${foodItems.length} food items ready for comparison.`);
+  // Execute initial comparison search out of the box
+  executeSearch(searchInput.value || 'Biryani', false);
+
+  console.log(`BiteWise initialized with multi-platform comparison engine.`);
 });

@@ -4,13 +4,7 @@
  */
 
 import { platforms as platformMetadata } from '../data/platforms.js';
-import { 
-  comparePlatformPrices, 
-  calculatePlatformTotals, 
-  calculateEstimatedTotal 
-} from './priceCalculator.js';
-
-export { calculatePlatformTotals, calculateEstimatedTotal, comparePlatformPrices };
+import { comparePlatformPrices } from './priceCalculator.js';
 
 /**
  * Escapes HTML characters to prevent XSS.
@@ -32,8 +26,71 @@ export function escapeHtml(str) {
  * @param {Array<Object>} foodItems 
  * @returns {string} HTML string
  */
-export function renderFoodCards(foodItems = []) {
-  return foodItems.map((item, index) => {
+export function renderFoodCards(items = []) {
+  return items.map((item, index) => {
+    // If this is the new normalized restaurant format from the aggregator
+    if (item.providers && !item.platforms) {
+      const providerBadgesHtml = item.providers.map(p => {
+        let color = '#333', bg = '#eee';
+        if (p.provider === 'swiggy') { color = '#fc8019'; bg = '#fff5f2'; }
+        else if (p.provider === 'yelp') { color = '#d32323'; bg = '#fdeaea'; }
+        else if (p.provider === 'foursquare') { color = '#f94877'; bg = '#fef0f4'; }
+        
+        return `<span class="platform-name-badge" style="color: ${color}; background-color: ${bg}; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; margin-right: 5px;">
+          ${escapeHtml(p.provider.toUpperCase())}
+        </span>`;
+      }).join('');
+
+      return `
+        <article class="food-comparison-card" data-restaurant-id="${escapeHtml(item.canonicalId)}" style="animation-delay: ${index * 0.05}s">
+          <div class="food-card-top">
+            <div class="food-card-image-wrap">
+              <img 
+                src="${escapeHtml(item.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80')}" 
+                alt="${escapeHtml(item.name)}" 
+                class="food-card-img"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80';"
+              />
+              ${item.isOpen !== null ? `<div class="diet-badge ${item.isOpen ? 'veg-badge' : 'non-veg-badge'}">
+                <span>${item.isOpen ? 'OPEN' : 'CLOSED'}</span>
+              </div>` : ''}
+            </div>
+
+            <div class="food-card-details">
+              <div class="food-meta-row">
+                <span class="food-category-pill">Restaurant</span>
+                ${item.cuisine ? `<span class="food-cuisine-pill">${escapeHtml(item.cuisine)}</span>` : ''}
+                ${item.rating ? `
+                <div class="food-rating-badge">
+                  <span class="rating-star">★</span>
+                  <strong>${item.rating}</strong>
+                  ${item.ratingCount ? `<span class="rating-count">(${item.ratingCount.toLocaleString()})</span>` : ''}
+                </div>` : ''}
+              </div>
+
+              <h3 class="food-card-title">${escapeHtml(item.name)}</h3>
+              <p class="food-card-desc">${escapeHtml(item.address || '')}</p>
+
+              <div class="food-restaurant-info">
+                <span class="restaurant-pin">📍</span>
+                <span class="restaurant-location">${escapeHtml(item.address || 'Location unavailable')}</span>
+              </div>
+
+              <div class="card-savings-banner" style="margin-top: 15px;">
+                <span class="savings-icon">🔍</span>
+                <span>Available on: ${providerBadgesHtml}</span>
+              </div>
+            </div>
+          </div>
+          <div class="food-card-comparison-section" style="padding: 15px; border-top: 1px solid #eee;">
+             <button class="platform-order-cta btn-winner" onclick="alert('Viewing menu for ${escapeHtml(item.canonicalId)} is not yet hooked up to UI.')">View Menu & Prices</button>
+          </div>
+        </article>
+      `;
+    }
+
+    // LEGACY format fallback...
     const { 
       processedPlatforms, 
       maxSavings, 
@@ -60,6 +117,7 @@ export function renderFoodCards(foodItems = []) {
             <div class="platform-name-badge" style="color: ${brandColor}; background-color: ${badgeBg};">
               <span class="platform-bullet" style="background-color: ${brandColor};"></span>
               <strong>${escapeHtml(p.platformName)}</strong>
+              ${p.isLive ? '<span class="platform-live-badge" title="Live Swiggy Builder API Connected">LIVE ⚡</span>' : ''}
             </div>
             <span class="delivery-time-tag">⚡ ${escapeHtml(p.estimatedDeliveryTime || '25-35 mins')}</span>
           </div>
@@ -72,13 +130,13 @@ export function renderFoodCards(foodItems = []) {
             <div class="fee-row">
               <span class="fee-label">Delivery Fee</span>
               <span class="fee-value ${p.deliveryCharge === 0 ? 'text-free' : ''}">
-                ${p.deliveryCharge === 0 ? 'FREE' : `₹${p.deliveryCharge}`}
+                ${p.deliveryCharge === 0 ? 'FREE' : '₹' + p.deliveryCharge}
               </span>
             </div>
             <div class="fee-row">
               <span class="fee-label">Platform Fee</span>
               <span class="fee-value ${p.platformFee === 0 ? 'text-free' : ''}">
-                ${p.platformFee === 0 ? '₹0' : `₹${p.platformFee}`}
+                ${p.platformFee === 0 ? '₹0' : '₹' + p.platformFee}
               </span>
             </div>
             ${p.discount > 0 ? `
@@ -178,10 +236,10 @@ export function renderFoodCards(foodItems = []) {
 
             <div class="food-restaurant-info">
               <span class="restaurant-pin">📍</span>
-              <span class="restaurant-name"><strong>${escapeHtml(item.restaurant.name)}</strong></span>
+              <span class="restaurant-name"><strong>${escapeHtml(item.restaurant?.name || '')}</strong></span>
               <span class="restaurant-divider">•</span>
-              <span class="restaurant-location">${escapeHtml(item.restaurant.location)}</span>
-              <span class="restaurant-distance">(${item.restaurant.distanceKm} km away)</span>
+              <span class="restaurant-location">${escapeHtml(item.restaurant?.location || '')}</span>
+              ${item.restaurant?.distanceKm ? `<span class="restaurant-distance">(${item.restaurant.distanceKm} km away)</span>` : ''}
             </div>
 
             ${savingsBannerHtml}

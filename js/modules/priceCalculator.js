@@ -131,13 +131,3 @@ export function comparePlatformPrices(platformsList = []) {
     savingsSummary
   };
 }
-
-/**
- * Backward compatible wrapper for calculatePlatformTotals.
- * 
- * @param {Array<Object>} platformsList 
- * @returns {Object}
- */
-export function calculatePlatformTotals(platformsList = []) {
-  return comparePlatformPrices(platformsList);
-}
