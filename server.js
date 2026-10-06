@@ -3,9 +3,16 @@
  * 
  * Provides:
  * - Static file serving with proper MIME types
- * - GET /api/search?query=...&location=... (Multi-platform comparison engine with live Swiggy integration)
- * - GET /api/swiggy/search?query=...&location=... (Direct normalized Swiggy Builder API results)
- * - GET /api/health (System and integration status)
+ * - Multi-platform search (/api/search) delegating to FoodAggregator & Swiggy MCP
+ * - Official Swiggy Builders Club OAuth 2.1 PKCE Flow:
+ *   - GET  /api/swiggy/auth/login
+ *   - GET  /api/swiggy/auth/callback
+ *   - GET  /api/swiggy/auth/status
+ *   - POST /api/swiggy/auth/logout
+ * - Official Swiggy MCP Tools:
+ *   - GET  /api/swiggy/addresses (get_addresses tool)
+ *   - POST /api/swiggy/addresses/select (Select active delivery addressId)
+ * - GET /api/health (System and MCP connection status)
  */
 
 import http from 'http';
@@ -14,10 +21,45 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { foodAggregator } from './services/food/aggregator.js';
+import { 
+  getAuthorizationUrl, 
+  exchangeCodeForToken, 
+  getAuthStatus, 
+  getAccessToken,
+  logout 
+} from './services/swiggy/oauth.js';
+import { swiggyMcpClient } from './services/swiggy/mcpClient.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = __dirname;
+
+// Helper to load .env without third-party dependencies
+function loadEnv() {
+  const envPath = path.join(rootDir, '.env');
+  if (fs.existsSync(envPath)) {
+    try {
+      const content = fs.readFileSync(envPath, 'utf8');
+      content.split('\n').forEach(line => {
+        const trimmed = line.trim();
+        if (trimmed && !trimmed.startsWith('#')) {
+          const eqIdx = trimmed.indexOf('=');
+          if (eqIdx !== -1) {
+            const key = trimmed.substring(0, eqIdx).trim();
+            const val = trimmed.substring(eqIdx + 1).trim();
+            if (!process.env[key]) {
+              process.env[key] = val;
+            }
+          }
+        }
+      });
+    } catch (e) {
+      console.warn('[Server] Notice reading .env:', e.message);
+    }
+  }
+}
+
+loadEnv();
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -33,10 +75,25 @@ const mimeTypes = {
   '.md': 'text/markdown; charset=utf-8'
 };
 
+function parseJsonBody(req) {
+  return new Promise((resolve) => {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        resolve(body ? JSON.parse(body) : {});
+      } catch (e) {
+        resolve({});
+      }
+    });
+    req.on('error', () => resolve({}));
+  });
+}
+
 const server = http.createServer(async (req, res) => {
   // CORS & Security Headers
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
   if (req.method === 'OPTIONS') {
@@ -49,26 +106,129 @@ const server = http.createServer(async (req, res) => {
   const pathname = parsedUrl.pathname;
 
   // --------------------------------------------------------------------------
-  // API Routes
+  // Swiggy Builders Club OAuth 2.1 PKCE Endpoints
   // --------------------------------------------------------------------------
 
-  // 1. Health check endpoint
+  // 1. Start OAuth Flow
+  if (pathname === '/api/swiggy/auth/login') {
+    const origin = `http://${req.headers.host || 'localhost:5173'}`;
+    const redirectUri = process.env.SWIGGY_REDIRECT_URI || `${origin}/api/swiggy/auth/callback`;
+    try {
+      const authData = await getAuthorizationUrl(redirectUri);
+      if (parsedUrl.searchParams.get('redirect') === 'true') {
+        res.writeHead(302, { Location: authData.url });
+        res.end();
+      } else {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(authData));
+      }
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+    return;
+  }
+
+  // 2. OAuth Callback
+  if (pathname === '/api/swiggy/auth/callback') {
+    const code = parsedUrl.searchParams.get('code');
+    const state = parsedUrl.searchParams.get('state');
+
+    if (!code || !state) {
+      res.writeHead(302, { Location: '/?swiggy_error=missing_code_or_state' });
+      res.end();
+      return;
+    }
+
+    try {
+      const result = await exchangeCodeForToken(code, state);
+      if (result.success) {
+        // Automatically fetch initial saved addresses to configure default delivery address
+        try {
+          await swiggyMcpClient.getAddresses();
+        } catch (e) {
+          // Non-blocking
+        }
+        res.writeHead(302, { Location: '/?swiggy=connected' });
+        res.end();
+      } else {
+        res.writeHead(302, { Location: `/?swiggy_error=${encodeURIComponent(result.error || 'auth_failed')}` });
+        res.end();
+      }
+    } catch (err) {
+      res.writeHead(302, { Location: `/?swiggy_error=${encodeURIComponent(err.message)}` });
+      res.end();
+    }
+    return;
+  }
+
+  // 3. Swiggy Auth Status
+  if (pathname === '/api/swiggy/auth/status') {
+    const status = getAuthStatus();
+    status.activeAddressId = swiggyMcpClient.getActiveAddressId();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(status));
+    return;
+  }
+
+  // 4. Logout / Disconnect Swiggy
+  if (pathname === '/api/swiggy/auth/logout') {
+    await logout();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, message: 'Swiggy disconnected' }));
+    return;
+  }
+
+  // 5. Get Saved Delivery Addresses (Swiggy MCP get_addresses tool)
+  if (pathname === '/api/swiggy/addresses') {
+    try {
+      const page = Number(parsedUrl.searchParams.get('page')) || 1;
+      const pageSize = Number(parsedUrl.searchParams.get('pageSize')) || 10;
+      const data = await swiggyMcpClient.getAddresses({ page, pageSize });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(data));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+    return;
+  }
+
+  // 6. Select Active Delivery Address ID
+  if (pathname === '/api/swiggy/addresses/select' && req.method === 'POST') {
+    const body = await parseJsonBody(req);
+    if (body.addressId) {
+      swiggyMcpClient.setActiveAddressId(body.addressId);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, activeAddressId: body.addressId }));
+    } else {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'addressId is required' }));
+    }
+    return;
+  }
+
+  // --------------------------------------------------------------------------
+  // General Food Discovery & Comparison Endpoints
+  // --------------------------------------------------------------------------
+
+  // Health check endpoint
   if (pathname === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'ok',
       service: 'BiteWise Food Price Comparison',
       swiggy: {
-        configured: Boolean(process.env.SWIGGY_ACCESS_TOKEN),
+        configured: Boolean(getAccessToken()),
         apiUrl: process.env.SWIGGY_API_URL || 'https://mcp.swiggy.com/food',
-        addressId: process.env.SWIGGY_DEFAULT_ADDRESS_ID || 'addr_01HXYZ'
+        addressId: swiggyMcpClient.getActiveAddressId()
       },
       timestamp: new Date().toISOString()
     }));
     return;
   }
 
-  // 2. Multi-provider food search endpoint (replaces /api/swiggy/search and /api/search)
+  // Multi-provider search endpoint
   if (pathname === '/api/search' || pathname === '/api/restaurants') {
     const query = (parsedUrl.searchParams.get('query') || '').trim();
     const location = parsedUrl.searchParams.get('location') || parsedUrl.searchParams.get('lat') || 'Indiranagar, Bangalore';
@@ -91,7 +251,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 3. Restaurant Details endpoint
+  // Restaurant Details endpoint
   const restaurantMatch = pathname.match(/^\/api\/restaurants\/([^\/]+)$/);
   if (restaurantMatch) {
     const canonicalId = restaurantMatch[1];
@@ -107,7 +267,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 4. Restaurant Menu endpoint
+  // Restaurant Menu endpoint
   const menuMatch = pathname.match(/^\/api\/restaurants\/([^\/]+)\/menu$/);
   if (menuMatch) {
     const canonicalId = menuMatch[1];
@@ -161,6 +321,8 @@ function startServer(port) {
     console.log(`Endpoints available:`);
     console.log(`  - Web App:            http://localhost:${port}`);
     console.log(`  - Search & Discovery: http://localhost:${port}/api/search?query=biryani`);
+    console.log(`  - Swiggy OAuth Login: http://localhost:${port}/api/swiggy/auth/login`);
+    console.log(`  - Swiggy Addresses:   http://localhost:${port}/api/swiggy/addresses`);
     console.log(`  - Health:             http://localhost:${port}/api/health`);
   });
 }

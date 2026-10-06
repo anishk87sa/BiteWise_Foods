@@ -1,131 +1,147 @@
+/**
+ * BiteWise — Swiggy Food Provider Adapter
+ * 
+ * Delegates to the official Swiggy Builders Club MCP Client:
+ * Endpoint: POST https://mcp.swiggy.com/food
+ * Tools: get_addresses, search_restaurants, search_menu, get_restaurant_menu
+ */
+
 import { FoodProvider } from '../foodProvider.js';
 import { normalizeRestaurant, normalizeFoodItem } from '../normalizer.js';
+import { swiggyMcpClient } from '../../swiggy/mcpClient.js';
+import { getAccessToken } from '../../swiggy/oauth.js';
 
 export class SwiggyProvider extends FoodProvider {
-    constructor() {
-        super();
-        this.providerName = 'swiggy';
-        this.apiUrl = process.env.SWIGGY_API_URL || 'https://mcp.swiggy.com/food';
-        this.token = process.env.SWIGGY_API_KEY || process.env.SWIGGY_ACCESS_TOKEN || '';
+  constructor() {
+    super();
+    this.providerName = 'swiggy';
+    this.client = swiggyMcpClient;
+  }
+
+  /**
+   * Check if Swiggy MCP is currently authenticated
+   */
+  isAuthenticated() {
+    return Boolean(getAccessToken());
+  }
+
+  /**
+   * Search restaurants for delivery using Swiggy MCP search_restaurants tool
+   * 
+   * @param {string} location 
+   * @param {string} query 
+   * @returns {Promise<Array<Object>>} Normalized restaurant list
+   */
+  async searchRestaurants(location, query) {
+    // If not authenticated, return empty array gracefully
+    if (!this.isAuthenticated()) {
+      return [];
     }
 
-    async _callSwiggyAPI(toolName, args) {
-        if (!this.token) {
-            throw new Error('SWIGGY_API_KEY is missing');
+    try {
+      const mcpResponse = await this.client.searchRestaurants({
+        query: query || ''
+      });
+
+      if (!mcpResponse.success) {
+        if (mcpResponse.error?.code === 'AUTH_REQUIRED' || mcpResponse.error?.code === 'AUTH_EXPIRED') {
+          console.warn('[SwiggyProvider] Auth required/expired:', mcpResponse.error.message);
+          return [];
+        }
+        throw new Error(mcpResponse.error?.message || 'Swiggy search_restaurants failed');
+      }
+
+      const data = mcpResponse.data || {};
+      const restaurants = Array.isArray(data.restaurants) ? data.restaurants : [];
+
+      return restaurants.map((rest) => {
+        // Parse ratings count
+        let ratingCountNum = null;
+        if (rest.totalRatings) {
+          ratingCountNum = parseInt(String(rest.totalRatings).replace(/\D/g, ''), 10) || null;
         }
 
-        const controller = new AbortController();
-        const timeoutMs = 6000;
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        const cuisineStr = Array.isArray(rest.cuisines)
+          ? rest.cuisines.join(', ')
+          : rest.cuisines || null;
 
-        try {
-            const response = await fetch(this.apiUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'Authorization': `Bearer ${this.token}`
-                },
-                body: JSON.stringify({
-                    jsonrpc: '2.0',
-                    method: 'tools/call',
-                    params: {
-                        name: toolName,
-                        arguments: args
-                    },
-                    id: Date.now()
-                }),
-                signal: controller.signal
-            });
+        const deliveryTimeStr = rest.deliveryTimeMinutes
+          ? `${rest.deliveryTimeMinutes} mins`
+          : rest.deliveryTimeRange || null;
 
-            clearTimeout(timer);
+        return normalizeRestaurant({
+          id: `swiggy-${rest.id}`,
+          provider: this.providerName,
+          providerRestaurantId: String(rest.id),
+          name: rest.name,
+          image: rest.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80',
+          rating: rest.avgRating !== undefined ? Number(rest.avgRating) : null,
+          ratingCount: ratingCountNum,
+          cuisine: cuisineStr,
+          address: rest.areaName || location,
+          latitude: null,
+          longitude: null,
+          deliveryTime: deliveryTimeStr,
+          priceRange: rest.costForTwo || null,
+          isOpen: rest.availabilityStatus ? rest.availabilityStatus === 'OPEN' : true,
+          source: 'swiggy'
+        });
+      });
+    } catch (error) {
+      console.error('[SwiggyProvider] searchRestaurants Error:', error.message);
+      throw error;
+    }
+  }
 
-            if (response.status === 401) throw new Error('Unauthorized');
-            if (response.status === 429) throw new Error('Rate Limited');
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  /**
+   * Get restaurant details from Swiggy
+   */
+  async getRestaurantDetails(location, restaurantId) {
+    const list = await this.searchRestaurants(location, restaurantId);
+    return list.find((r) => r.providerRestaurantId === String(restaurantId)) || null;
+  }
 
-            const payload = await response.json();
-            if (payload.error) throw new Error(payload.error.message || 'API Error');
-
-            return payload.result || payload;
-        } catch (error) {
-            clearTimeout(timer);
-            throw error;
-        }
+  /**
+   * Get menu for a specific Swiggy restaurant
+   */
+  async getRestaurantMenu(location, restaurantId) {
+    if (!this.isAuthenticated()) {
+      return [];
     }
 
-    async searchRestaurants(location, query) {
-        try {
-            // Address ID should ideally be resolved from the location
-            const addressId = process.env.SWIGGY_DEFAULT_ADDRESS_ID || 'addr_01HXYZ';
-            const mcpResponse = await this._callSwiggyAPI('search_restaurants', {
-                addressId,
-                query: query
-            });
+    try {
+      const mcpResponse = await this.client.getRestaurantMenu(restaurantId);
 
-            if (mcpResponse && mcpResponse.success && mcpResponse.data) {
-                const restaurants = mcpResponse.data.restaurants || [];
-                return restaurants.map(rest => normalizeRestaurant({
-                    id: `swiggy-${rest.id}`,
-                    provider: this.providerName,
-                    providerRestaurantId: rest.id,
-                    name: rest.name,
-                    image: rest.imageUrl,
-                    rating: rest.avgRating,
-                    ratingCount: rest.totalRatingsString ? parseInt(rest.totalRatingsString.replace(/\D/g, '')) : null,
-                    cuisine: rest.cuisines ? rest.cuisines.join(', ') : null,
-                    address: rest.areaName,
-                    latitude: null, // If available from API
-                    longitude: null,
-                    deliveryTime: rest.deliveryTimeMinutes ? `${rest.deliveryTimeMinutes} mins` : null,
-                    priceRange: rest.costForTwoMessage,
-                    isOpen: rest.availabilityStatus === 'OPEN'
-                }));
-            }
-            return [];
-        } catch (error) {
-            console.error('[SwiggyProvider] searchRestaurants Error:', error);
-            throw error;
-        }
+      if (!mcpResponse.success) {
+        throw new Error(mcpResponse.error?.message || 'Swiggy get_restaurant_menu failed');
+      }
+
+      const data = mcpResponse.data || {};
+      const items = Array.isArray(data.items) ? data.items : [];
+
+      return items.map((item) =>
+        normalizeFoodItem({
+          id: `swiggy-${item.id}`,
+          provider: this.providerName,
+          providerItemId: String(item.id),
+          restaurantId: String(restaurantId),
+          restaurantName: data.restaurantName || '',
+          name: item.name,
+          description: item.description || null,
+          image: item.imageUrl || null,
+          price: item.price !== undefined ? Number(item.price) : null,
+          originalPrice: item.originalPrice !== undefined ? Number(item.originalPrice) : Number(item.price),
+          isVeg: Boolean(item.isVeg),
+          isAvailable: item.inStock !== false,
+          category: item.category || 'Main Course'
+        })
+      );
+    } catch (error) {
+      console.error('[SwiggyProvider] getRestaurantMenu Error:', error.message);
+      throw error;
     }
-
-    async getRestaurantDetails(location, restaurantId) {
-        // Swiggy MCP might not have a direct restaurant details tool, falling back to search
-        const restaurants = await this.searchRestaurants(location, restaurantId);
-        return restaurants.find(r => r.providerRestaurantId === restaurantId) || null;
-    }
-
-    async getRestaurantMenu(location, restaurantId) {
-        try {
-            const addressId = process.env.SWIGGY_DEFAULT_ADDRESS_ID || 'addr_01HXYZ';
-            const mcpResponse = await this._callSwiggyAPI('search_menu', {
-                addressId,
-                restaurantId,
-                query: '' // Fetch all or popular if query empty
-            });
-
-            if (mcpResponse && mcpResponse.success && mcpResponse.data) {
-                const items = mcpResponse.data.items || [];
-                return items.map(item => normalizeFoodItem({
-                    id: `swiggy-${item.id}`,
-                    provider: this.providerName,
-                    providerItemId: item.id,
-                    restaurantId: restaurantId,
-                    restaurantName: mcpResponse.data.restaurantName || '',
-                    name: item.name,
-                    description: item.description,
-                    image: item.imageUrl,
-                    price: item.price,
-                    originalPrice: item.price,
-                    isVeg: item.isVeg,
-                    isAvailable: item.inStock !== false,
-                    category: item.category
-                }));
-            }
-            return [];
-        } catch (error) {
-            console.error('[SwiggyProvider] getRestaurantMenu Error:', error);
-            throw error;
-        }
-    }
+  }
 }
+
+export const swiggyProvider = new SwiggyProvider();
+export default swiggyProvider;

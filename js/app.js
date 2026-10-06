@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        const items = data.restaurants && data.restaurants.length > 0 ? data.restaurants : localMatches;
+        const items = data.restaurants && data.restaurants.length > 0 ? [...localMatches, ...data.restaurants] : localMatches;
 
         if (items.length > 0) {
           resultsContainer.innerHTML = renderFoodCards(items);

@@ -229,6 +229,135 @@ export function initSidebar({ foodItems = [], onSelectRestaurant = null } = {}) 
     });
   }
 
+  // --- Swiggy Builders Club MCP Live Controller ---
+  const swiggyStatusDot = document.getElementById('swiggy-mcp-status-dot');
+  const swiggyStatusBadge = document.getElementById('swiggy-status-badge');
+  const swiggyDescText = document.getElementById('swiggy-desc-text');
+  const swiggyActionArea = document.getElementById('swiggy-action-area');
+  const swiggyAddressesContainer = document.getElementById('swiggy-addresses-container');
+  const swiggyAddressSelect = document.getElementById('swiggy-address-select');
+
+  async function refreshSwiggyStatus() {
+    try {
+      const res = await fetch('/api/swiggy/auth/status');
+      if (!res.ok) return;
+      const data = await res.json();
+
+      if (data.isAuthenticated) {
+        if (swiggyStatusDot) {
+          swiggyStatusDot.classList.add('online');
+          swiggyStatusDot.classList.remove('offline');
+          swiggyStatusDot.title = 'Swiggy MCP: Connected';
+        }
+        if (swiggyStatusBadge) {
+          swiggyStatusBadge.textContent = '🟢 Connected (Live MCP)';
+          swiggyStatusBadge.className = 'swiggy-status-text connected';
+        }
+        if (swiggyDescText) {
+          swiggyDescText.textContent = 'Active Swiggy OAuth 2.1 session. Tool calls live for restaurant & menu discovery.';
+        }
+        if (swiggyActionArea) {
+          swiggyActionArea.innerHTML = `
+            <button type="button" id="swiggy-disconnect-btn" class="swiggy-disconnect-btn">
+              <span>Disconnect Swiggy</span>
+              <span>✕</span>
+            </button>
+          `;
+          const discBtn = document.getElementById('swiggy-disconnect-btn');
+          if (discBtn) {
+            discBtn.addEventListener('click', async () => {
+              await fetch('/api/swiggy/auth/logout', { method: 'POST' });
+              showToast('Swiggy session disconnected', '⚡');
+              refreshSwiggyStatus();
+            });
+          }
+        }
+
+        // Fetch User Saved Addresses via Swiggy MCP get_addresses tool
+        loadSwiggyAddresses(data.activeAddressId);
+      } else {
+        if (swiggyStatusDot) {
+          swiggyStatusDot.classList.remove('online');
+          swiggyStatusDot.classList.add('offline');
+          swiggyStatusDot.title = 'Swiggy MCP: Disconnected';
+        }
+        if (swiggyStatusBadge) {
+          swiggyStatusBadge.textContent = '⚡ Catalog Mode';
+          swiggyStatusBadge.className = 'swiggy-status-text offline';
+        }
+        if (swiggyDescText) {
+          swiggyDescText.textContent = 'Connect via official Swiggy OAuth 2.1 (PKCE) to search live Swiggy restaurants and delivery menus.';
+        }
+        if (swiggyActionArea) {
+          swiggyActionArea.innerHTML = `
+            <button type="button" id="swiggy-connect-btn" class="swiggy-connect-action-btn">
+              <span>Connect Swiggy MCP</span>
+              <span class="btn-icon">⚡</span>
+            </button>
+          `;
+          const connBtn = document.getElementById('swiggy-connect-btn');
+          if (connBtn) {
+            connBtn.addEventListener('click', () => {
+              window.location.href = '/api/swiggy/auth/login?redirect=true';
+            });
+          }
+        }
+        if (swiggyAddressesContainer) {
+          swiggyAddressesContainer.style.display = 'none';
+        }
+      }
+    } catch (err) {
+      // Backend offline or running statically
+    }
+  }
+
+  async function loadSwiggyAddresses(activeId) {
+    if (!swiggyAddressesContainer || !swiggyAddressSelect) return;
+    try {
+      const res = await fetch('/api/swiggy/addresses');
+      if (!res.ok) return;
+      const payload = await res.json();
+      const addresses = payload.data?.addresses || [];
+
+      if (addresses.length > 0) {
+        swiggyAddressesContainer.style.display = 'block';
+        swiggyAddressSelect.innerHTML = addresses.map((addr) => {
+          const type = addr.addressType ? `[${addr.addressType}] ` : '';
+          const desc = `${type}${addr.addressLine1 || addr.areaName || addr.city || addr.id}`;
+          const isSelected = (addr.id === activeId) ? 'selected' : '';
+          return `<option value="${addr.id}" ${isSelected}>${desc}</option>`;
+        }).join('');
+
+        swiggyAddressSelect.onchange = async (e) => {
+          const newAddressId = e.target.value;
+          await fetch('/api/swiggy/addresses/select', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ addressId: newAddressId })
+          });
+          showToast(`Swiggy address updated!`, '📍');
+        };
+      }
+    } catch (e) {
+      // Non-critical
+    }
+  }
+
+  // Check URL params for Swiggy connection message
+  if (window.location.search.includes('swiggy=connected')) {
+    openSidebar();
+    showToast('Swiggy Builders Club MCP connected successfully! ⚡', '🎉');
+    const cleanUrl = window.location.pathname + window.location.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+  } else if (window.location.search.includes('swiggy_error')) {
+    openSidebar();
+    showToast('Swiggy OAuth error occurred. Please retry.', '⚠️');
+    const cleanUrl = window.location.pathname + window.location.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+  }
+
+  refreshSwiggyStatus();
+
   // Auto-open if requested via URL search param or hash
   if (window.location.search.includes('sidebar=open') || window.location.hash === '#menu') {
     openSidebar();

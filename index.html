@@ -93,6 +93,43 @@
         </div>
       </div>
 
+      <!-- Swiggy Builders Club MCP Live Integration Card -->
+      <div class="sidebar-section swiggy-mcp-section">
+        <div class="section-label-row">
+          <span class="section-label-icon">⚡</span>
+          <span class="section-label-text">Swiggy Builders Club MCP</span>
+          <span class="location-live-dot" id="swiggy-mcp-status-dot" title="Checking Swiggy MCP..."></span>
+        </div>
+        <div class="sidebar-swiggy-card" id="sidebar-swiggy-card">
+          <div class="swiggy-card-header">
+            <span class="swiggy-badge">Official MCP</span>
+            <span class="swiggy-status-text" id="swiggy-status-badge">Checking...</span>
+          </div>
+          <p class="swiggy-card-desc" id="swiggy-desc-text">
+            Connect your Swiggy account to fetch live delivery addresses and real-time menu prices via Swiggy MCP tools.
+          </p>
+
+          <!-- Dynamic Action Area -->
+          <div id="swiggy-action-area">
+            <button type="button" id="swiggy-connect-btn" class="swiggy-connect-action-btn">
+              <span>Connect Swiggy MCP</span>
+              <span class="btn-icon">⚡</span>
+            </button>
+          </div>
+
+          <!-- Saved Addresses Picker (Populated dynamically from get_addresses) -->
+          <div id="swiggy-addresses-container" style="display: none; margin-top: 10px;">
+            <label class="swiggy-address-label" for="swiggy-address-select">📍 Select Delivery Address:</label>
+            <div class="location-select-wrap">
+              <select id="swiggy-address-select" class="sidebar-location-select" aria-label="Select saved Swiggy delivery address">
+                <option value="">Loading addresses...</option>
+              </select>
+              <span class="loc-dropdown-arrow">&#9662;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 4. Profile & Auth (Log Out / Log In) Section -->
       <div class="sidebar-section profile-section">
         <div class="section-label-row">

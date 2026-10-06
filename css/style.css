@@ -3325,3 +3325,115 @@ body.auth-modal-open {
 .swiggy-status-pill.offline .status-dot {
   background-color: #f59e0b;
 }
+
+/* Sidebar Swiggy Card */
+.sidebar-swiggy-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(252, 128, 25, 0.25);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  box-shadow: 0 4px 16px rgba(252, 128, 25, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all var(--transition-fast);
+}
+
+.sidebar-swiggy-card:hover {
+  border-color: rgba(252, 128, 25, 0.45);
+  box-shadow: 0 6px 20px rgba(252, 128, 25, 0.12);
+}
+
+.swiggy-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.swiggy-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #fc8019 0%, #e65100 100%);
+  color: #fff;
+  padding: 0.18rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.swiggy-status-text {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.swiggy-status-text.connected {
+  color: #15803d;
+}
+
+.swiggy-status-text.offline {
+  color: #b45309;
+}
+
+.swiggy-card-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: 0.75rem;
+}
+
+.swiggy-connect-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  background: linear-gradient(135deg, #fc8019 0%, #e65100 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(252, 128, 25, 0.3);
+  transition: all 0.2s ease;
+}
+
+.swiggy-connect-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(252, 128, 25, 0.45);
+}
+
+.swiggy-disconnect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.45rem 0.8rem;
+  background: #f1f5f9;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.swiggy-disconnect-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.swiggy-address-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}

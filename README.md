@@ -37,6 +37,13 @@ If a provider is missing its API key from `.env`, it will log a warning and grac
 - `GET /api/search?query=...&location=...` or `GET /api/restaurants` - Searches all enabled providers, deduplicates the results, and returns normalized restaurant data.
 - `GET /api/restaurants/:id` - Fetches detailed info for a specific restaurant.
 - `GET /api/restaurants/:id/menu` - Fetches the menu items for a specific restaurant.
+- `GET /api/swiggy/auth/login` - Initiates Swiggy Builders Club OAuth 2.1 PKCE flow.
+- `GET /api/swiggy/auth/callback` - OAuth 2.1 callback handler (exchanges code for access token).
+- `GET /api/swiggy/auth/status` - Returns Swiggy MCP connection state and active addressId.
+- `GET /api/swiggy/addresses` - Retrieves authenticated user's saved delivery addresses (`get_addresses` tool).
+- `POST /api/swiggy/addresses/select` - Sets active delivery addressId for restaurant searches.
+- `POST /api/swiggy/auth/logout` - Disconnects active Swiggy session.
+- `GET /api/health` - Server and Swiggy MCP connectivity status.
 
 ### 7. Normalized Response Format
 **Restaurants:**
