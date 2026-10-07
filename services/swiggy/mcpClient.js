@@ -64,7 +64,7 @@ export class SwiggyMcpClient {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Accept': 'application/json',
+            'Accept': 'application/json, text/event-stream',
             'Authorization': `Bearer ${token}`
           },
           body: JSON.stringify({
@@ -230,6 +230,13 @@ export class SwiggyMcpClient {
    * @param {"EATRIGHT"|"BOLT"|"STORE_99"} [params.collection] - Optional storefront filter
    */
   async searchRestaurants(params = {}) {
+    if (params.coords) {
+      this.deviceCoords = params.coords;
+    }
+    if (params.location) {
+      this.deviceLocation = params.location;
+    }
+
     let addressId = params.addressId || this.activeAddressId;
 
     // If default mock address and we don't have it, try fetching user addresses
@@ -254,6 +261,15 @@ export class SwiggyMcpClient {
     if (params.collection) args.collection = params.collection;
 
     return this.callTool('search_restaurants', args);
+  }
+
+  /**
+   * Tool: create_address
+   * Creates a new delivery address for the authenticated Swiggy user using GPS coordinates
+   * Schema: fullAddress, addressLine, addressLine2, city, postalCode, latitude, longitude, addressCategory, userName, userPhone
+   */
+  async createAddress(addressData = {}) {
+    return this.callTool('create_address', addressData);
   }
 
   /**

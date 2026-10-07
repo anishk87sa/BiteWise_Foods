@@ -6,6 +6,7 @@
  */
 
 import { initAuth, showToast } from './auth.js';
+import { acquireAndSetDeviceLocation, setManualLocation, getStoredLocation } from './locationService.js';
 
 export function initSidebar({ foodItems = [], onSelectRestaurant = null } = {}) {
   // DOM Elements
@@ -107,14 +108,73 @@ export function initSidebar({ foodItems = [], onSelectRestaurant = null } = {}) 
     });
   });
 
-  // --- Location Selector ---
-  const savedLocation = localStorage.getItem('bitewise_location') || 'Indiranagar, Bangalore';
+  // --- Location Selector & Device GPS Integration ---
+  const stored = getStoredLocation();
+  const detectGpsBtn = document.getElementById('sidebar-detect-gps-btn');
+  const gpsBtnText = document.getElementById('sidebar-gps-btn-text');
+
+  async function handleDetectGps() {
+    if (detectGpsBtn) {
+      detectGpsBtn.classList.add('loading');
+      if (gpsBtnText) gpsBtnText.textContent = 'Acquiring GPS location...';
+    }
+    showToast('Acquiring device GPS location...', '🛰️');
+
+    const result = await acquireAndSetDeviceLocation();
+
+    if (detectGpsBtn) {
+      detectGpsBtn.classList.remove('loading');
+      if (gpsBtnText) gpsBtnText.textContent = 'Use Current Device Location';
+    }
+
+    if (result.success) {
+      showToast(`Location set to ${result.location}`, '🎯');
+      if (locationSelect) {
+        let deviceOpt = locationSelect.querySelector('option[value="__CURRENT_GPS__"]');
+        if (deviceOpt) {
+          deviceOpt.textContent = `🎯 Current Location: ${result.location}`;
+          locationSelect.value = '__CURRENT_GPS__';
+        }
+      }
+    } else {
+      showToast(result.error || 'Failed to get device location', '⚠️');
+      // Revert select to stored location
+      if (locationSelect) {
+        locationSelect.value = stored.location;
+      }
+    }
+  }
+
+  if (detectGpsBtn) {
+    detectGpsBtn.addEventListener('click', handleDetectGps);
+  }
+
   if (locationSelect) {
-    locationSelect.value = savedLocation;
-    locationSelect.addEventListener('change', (e) => {
+    if (stored.isDeviceLocation) {
+      let deviceOpt = locationSelect.querySelector('option[value="__CURRENT_GPS__"]');
+      if (deviceOpt) {
+        deviceOpt.textContent = `🎯 Current Location: ${stored.location}`;
+        locationSelect.value = '__CURRENT_GPS__';
+      }
+    } else {
+      locationSelect.value = stored.location;
+    }
+
+    locationSelect.addEventListener('change', async (e) => {
       const selected = e.target.value;
-      localStorage.setItem('bitewise_location', selected);
+      if (selected === '__CURRENT_GPS__') {
+        await handleDetectGps();
+        return;
+      }
+      setManualLocation(selected);
       showToast(`Location set to ${selected}`, '📍');
+      window.dispatchEvent(new CustomEvent('bitewise:locationChanged', {
+        detail: {
+          location: selected,
+          coords: null,
+          isDeviceLocation: false
+        }
+      }));
     });
   }
 
@@ -365,9 +425,18 @@ export function initSidebar({ foodItems = [], onSelectRestaurant = null } = {}) 
 
   console.log(`BiteWise Glossy Sidebar initialized with ${allRestaurants.length} partner kitchens.`);
 
+  function focusLocation() {
+    openSidebar();
+    if (locationSelect) {
+      locationSelect.focus();
+      locationSelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
   return {
     openSidebar,
     closeSidebar,
+    focusLocation,
     auth
   };
 }

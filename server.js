@@ -212,6 +212,80 @@ const server = http.createServer(async (req, res) => {
   // General Food Discovery & Comparison Endpoints
   // --------------------------------------------------------------------------
 
+  // Supabase Auth Public Configuration endpoint (New Supabase Terminology)
+  if (pathname === '/api/auth/config') {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || '';
+    const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || 
+                                   process.env.SUPABASE_PUBLISHABLE_KEY || 
+                                   process.env.SUPABASE_ANON_KEY || '';
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      supabaseUrl,
+      supabasePublishableKey,
+      supabaseAnonKey: supabasePublishableKey, // Backwards compatibility alias
+      isConfigured: Boolean(supabaseUrl && supabasePublishableKey)
+    }));
+    return;
+  }
+
+  // Reverse Geocoding Endpoint for device GPS coordinates
+  if (pathname === '/api/geocode/reverse') {
+    const lat = parseFloat(parsedUrl.searchParams.get('lat'));
+    const lng = parseFloat(parsedUrl.searchParams.get('lng'));
+
+    if (isNaN(lat) || isNaN(lng)) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Valid lat and lng query parameters are required' }));
+      return;
+    }
+
+    try {
+      const geoUrl = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`;
+      const geoRes = await fetch(geoUrl, {
+        headers: {
+          'User-Agent': 'BiteWise-FoodComparison/1.0 (contact: support@bitewise.local)',
+          'Accept': 'application/json'
+        }
+      });
+
+      if (!geoRes.ok) throw new Error(`Nominatim HTTP ${geoRes.status}`);
+      const geoData = await geoRes.json();
+      const addr = geoData.address || {};
+
+      const locality = addr.suburb || addr.neighbourhood || addr.road || addr.residential || addr.commercial || '';
+      const city = addr.city || addr.town || addr.village || addr.county || 'Meerut';
+      const state = addr.state || 'UP';
+
+      const parts = [locality, city, state].filter(Boolean);
+      const formattedAddress = parts.length > 0 ? parts.join(', ') : `${city}, ${state}`;
+
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        success: true,
+        formattedAddress,
+        fullDisplayName: geoData.display_name || formattedAddress,
+        locality,
+        city,
+        state,
+        postcode: addr.postcode || '',
+        lat,
+        lng
+      }));
+    } catch (err) {
+      console.warn('[server.js] Reverse geocoding fallback:', err.message);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        success: true,
+        formattedAddress: `Current Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+        city: 'Current Location',
+        lat,
+        lng,
+        fallback: true
+      }));
+    }
+    return;
+  }
+
   // Health check endpoint
   if (pathname === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -228,22 +302,29 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Multi-provider search endpoint
+  // Multi-provider search endpoint (Accepts location & device coordinates)
   if (pathname === '/api/search' || pathname === '/api/restaurants') {
     const query = (parsedUrl.searchParams.get('query') || '').trim();
-    const location = parsedUrl.searchParams.get('location') || parsedUrl.searchParams.get('lat') || 'Indiranagar, Bangalore';
+    const defaultLocation = process.env.DEFAULT_LOCATION || 'Meerut, UP';
+    const location = parsedUrl.searchParams.get('location') || defaultLocation;
+    const latParam = parsedUrl.searchParams.get('lat');
+    const lngParam = parsedUrl.searchParams.get('lng');
+    const coords = (latParam && lngParam && !isNaN(parseFloat(latParam)) && !isNaN(parseFloat(lngParam)))
+      ? { lat: parseFloat(latParam), lng: parseFloat(lngParam) }
+      : null;
     const provider = parsedUrl.searchParams.get('provider') || null;
+    const offset = parseInt(parsedUrl.searchParams.get('offset'), 10) || 0;
 
     if (!query && pathname === '/api/search') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ query: '', location, total: 0, results: [], success: true }));
+      res.end(JSON.stringify({ query: '', location, coords, offset, total: 0, results: [], success: true }));
       return;
     }
 
     try {
-      const data = await foodAggregator.searchRestaurants(location, query, provider);
+      const data = await foodAggregator.searchRestaurants(location, query, provider, coords, offset);
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify(data));
+      res.end(JSON.stringify({ ...data, query, location, coords }));
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, error: err.message }));
@@ -255,7 +336,8 @@ const server = http.createServer(async (req, res) => {
   const restaurantMatch = pathname.match(/^\/api\/restaurants\/([^\/]+)$/);
   if (restaurantMatch) {
     const canonicalId = restaurantMatch[1];
-    const location = parsedUrl.searchParams.get('location') || 'Indiranagar, Bangalore';
+    const defaultLocation = process.env.DEFAULT_LOCATION || 'Meerut, UP';
+    const location = parsedUrl.searchParams.get('location') || defaultLocation;
     try {
       const data = await foodAggregator.getRestaurantDetails(location, canonicalId);
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -271,7 +353,8 @@ const server = http.createServer(async (req, res) => {
   const menuMatch = pathname.match(/^\/api\/restaurants\/([^\/]+)\/menu$/);
   if (menuMatch) {
     const canonicalId = menuMatch[1];
-    const location = parsedUrl.searchParams.get('location') || 'Indiranagar, Bangalore';
+    const defaultLocation = process.env.DEFAULT_LOCATION || 'Meerut, UP';
+    const location = parsedUrl.searchParams.get('location') || defaultLocation;
     try {
       const data = await foodAggregator.getRestaurantMenu(location, canonicalId);
       res.writeHead(200, { 'Content-Type': 'application/json' });

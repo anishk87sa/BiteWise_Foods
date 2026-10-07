@@ -14,9 +14,10 @@ export class FoodProvider {
      * Search for restaurants.
      * @param {string} location 
      * @param {string} query 
+     * @param {{ lat: number, lng: number }|null} [coords]
      * @returns {Promise<Array<Object>>} Array of normalized restaurants
      */
-    async searchRestaurants(location, query) {
+    async searchRestaurants(location, query, coords = null) {
         throw new Error("Method 'searchRestaurants()' must be implemented.");
     }
 

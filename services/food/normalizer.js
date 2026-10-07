@@ -17,7 +17,8 @@ export function normalizeRestaurant(data) {
         longitude: data.longitude !== undefined ? Number(data.longitude) : null,
         deliveryTime: data.deliveryTime || null,
         priceRange: data.priceRange || null,
-        isOpen: data.isOpen !== undefined ? Boolean(data.isOpen) : null
+        isOpen: data.isOpen !== undefined ? Boolean(data.isOpen) : null,
+        featuredItems: Array.isArray(data.featuredItems) ? data.featuredItems : []
     };
 }
 

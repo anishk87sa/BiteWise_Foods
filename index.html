@@ -74,18 +74,36 @@
           <span class="location-live-dot" title="Active Area"></span>
         </div>
         <div class="sidebar-location-box">
+          <button type="button" id="sidebar-detect-gps-btn" class="detect-gps-btn" title="Detect and use your current device GPS location">
+            <span class="gps-icon">🎯</span>
+            <span class="gps-btn-text" id="sidebar-gps-btn-text">Use Current Device Location</span>
+            <span class="gps-chip-badge">GPS</span>
+          </button>
           <div class="location-select-wrap">
             <span class="loc-pin">📍</span>
             <select id="sidebar-location-select" class="sidebar-location-select" aria-label="Change delivery location">
-              <option value="Indiranagar, Bangalore" selected>Indiranagar, Bangalore</option>
-              <option value="Koramangala, Bangalore">Koramangala, Bangalore</option>
-              <option value="HSR Layout, Bangalore">HSR Layout, Bangalore</option>
-              <option value="BTM Layout, Bangalore">BTM Layout, Bangalore</option>
-              <option value="Whitefield, Bangalore">Whitefield, Bangalore</option>
-              <option value="Bellandur, Bangalore">Bellandur, Bangalore</option>
-              <option value="Jayanagar, Bangalore">Jayanagar, Bangalore</option>
-              <option value="MG Road, Bangalore">MG Road, Bangalore</option>
-              <option value="Domlur, Bangalore">Domlur, Bangalore</option>
+              <option value="__CURRENT_GPS__">🎯 Current Device Location (GPS)</option>
+              <optgroup label="📍 Meerut, Uttar Pradesh">
+                <option value="Meerut, UP" selected>Meerut, UP (All Areas)</option>
+                <option value="Civil Lines, Meerut, UP">Civil Lines, Meerut</option>
+                <option value="Shastri Nagar, Meerut, UP">Shastri Nagar, Meerut</option>
+                <option value="Mangal Pandey Nagar, Meerut, UP">Mangal Pandey Nagar, Meerut</option>
+                <option value="Abu Lane, Meerut, UP">Abu Lane, Meerut</option>
+                <option value="Begum Bridge, Meerut, UP">Begum Bridge, Meerut</option>
+                <option value="Delhi Road / Shopprix, Meerut, UP">Delhi Road / Shopprix Mall, Meerut</option>
+                <option value="Modipuram, Meerut, UP">Modipuram, Meerut</option>
+                <option value="Ganga Nagar, Meerut, UP">Ganga Nagar, Meerut</option>
+                <option value="Saket, Meerut, UP">Saket, Meerut</option>
+                <option value="Meerut Cantt, Meerut, UP">Meerut Cantt</option>
+              </optgroup>
+              <optgroup label="📍 Other Popular Hubs">
+                <option value="Indiranagar, Bangalore">Indiranagar, Bangalore</option>
+                <option value="Koramangala, Bangalore">Koramangala, Bangalore</option>
+                <option value="HSR Layout, Bangalore">HSR Layout, Bangalore</option>
+                <option value="Whitefield, Bangalore">Whitefield, Bangalore</option>
+                <option value="Connaught Place, New Delhi">Connaught Place, New Delhi</option>
+                <option value="Sector 18, Noida">Sector 18, Noida</option>
+              </optgroup>
             </select>
             <span class="loc-dropdown-arrow">&#9662;</span>
           </div>
@@ -168,6 +186,30 @@
             <span class="auth-btn-icon">🔐</span>
             <span class="auth-btn-label">Log In / Sign Up</span>
           </button>
+        </div>
+
+        <!-- Authenticated User Quick Links (Favorites & Saved Items) -->
+        <div id="sidebar-user-menu" class="sidebar-user-menu" style="display: none;">
+          <button type="button" id="sidebar-jump-favs" class="sidebar-user-action-btn" title="View my saved favorites">
+            <span class="user-action-icon">❤️</span>
+            <span class="user-action-text">My Saved Dishes</span>
+            <span class="user-action-count" id="user-fav-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4b. User Saved Favorites Section (Protected Supabase Data) -->
+      <div class="sidebar-section favorites-section" id="sidebar-favorites-section" style="display: none;">
+        <div class="section-label-row">
+          <div class="label-with-icon">
+            <span class="section-label-icon">❤️</span>
+            <span class="section-label-text">My Favorites</span>
+          </div>
+          <span class="restaurants-count-badge" id="favorites-count-badge">0 Saved</span>
+        </div>
+        <p class="restaurants-section-sub">Your cloud-synced dishes from Supabase Auth:</p>
+        <div class="sidebar-favorites-list" id="sidebar-favorites-list">
+          <div class="favorites-empty-msg">No saved dishes yet. Click ❤️ on any dish to save it!</div>
         </div>
       </div>
 
@@ -301,6 +343,22 @@
 
       <!-- 1. Log In Tab Panel -->
       <div id="auth-login-panel" class="auth-tab-panel active" role="tabpanel" aria-labelledby="auth-tab-login">
+        <!-- Google OAuth Button -->
+        <div class="oauth-section">
+          <button type="button" class="google-auth-btn" id="google-login-btn">
+            <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+          <div class="auth-divider">
+            <span class="divider-text">or sign in with email</span>
+          </div>
+        </div>
+
         <!-- Quick Demo Credentials Bar -->
         <div class="demo-credentials-box">
           <div class="demo-cred-header">
@@ -340,7 +398,7 @@
           <div class="modal-input-group">
             <div class="label-with-action">
               <label for="login-password" class="modal-label">Password</label>
-              <button type="button" class="auth-forgot-link" id="auth-forgot-btn">Demo Password?</button>
+              <button type="button" class="auth-forgot-link" id="auth-forgot-btn">Forgot Password?</button>
             </div>
             <div class="modal-input-wrap">
               <span class="input-glyph">🔑</span>
@@ -367,7 +425,8 @@
 
           <div class="modal-actions">
             <button type="submit" class="modal-submit-btn" id="login-submit-btn">
-              <span>Sign In to BiteWise</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label-text">Sign In to BiteWise</span>
               <span class="btn-arrow">&rarr;</span>
             </button>
           </div>
@@ -381,6 +440,22 @@
 
       <!-- 2. Sign Up Tab Panel -->
       <div id="auth-signup-panel" class="auth-tab-panel" style="display: none;" role="tabpanel" aria-labelledby="auth-tab-signup">
+        <!-- Google OAuth Button -->
+        <div class="oauth-section">
+          <button type="button" class="google-auth-btn" id="google-signup-btn">
+            <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+          <div class="auth-divider">
+            <span class="divider-text">or create account with email</span>
+          </div>
+        </div>
+
         <p class="modal-subtext">Create an account to track your food savings, view deals, and compare real prices.</p>
         <form id="auth-signup-form" class="auth-modal-form" novalidate>
           <div class="modal-input-group">
@@ -459,7 +534,8 @@
 
           <div class="modal-actions">
             <button type="submit" class="modal-submit-btn" id="signup-submit-btn">
-              <span>Create Account &amp; Sign In</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label-text">Create Account &amp; Sign In</span>
               <span class="btn-arrow">&rarr;</span>
             </button>
           </div>
@@ -467,6 +543,40 @@
           <div class="auth-switch-footer">
             <span>Already have an account?</span>
             <button type="button" class="auth-switch-link" id="switch-to-login">Log in here</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 3. Forgot Password Tab Panel -->
+      <div id="auth-reset-panel" class="auth-tab-panel" style="display: none;" role="tabpanel" aria-labelledby="auth-forgot-btn">
+        <p class="modal-subtext">Enter your registered email address and we'll send you a password recovery link via Supabase Auth.</p>
+        <form id="auth-reset-form" class="auth-modal-form" novalidate>
+          <div class="modal-input-group">
+            <label for="reset-email" class="modal-label">Email Address</label>
+            <div class="modal-input-wrap">
+              <span class="input-glyph">✉️</span>
+              <input 
+                type="email" 
+                id="reset-email" 
+                class="modal-input" 
+                placeholder="you@example.com" 
+                autocomplete="email" 
+                required
+              >
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="modal-submit-btn" id="reset-submit-btn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label-text">Send Recovery Link</span>
+              <span class="btn-arrow">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="auth-switch-footer">
+            <span>Remembered your credentials?</span>
+            <button type="button" class="auth-switch-link" id="switch-from-reset-to-login">Back to Sign In</button>
           </div>
         </form>
       </div>
@@ -513,6 +623,12 @@
       </nav>
 
       <div class="nav-actions">
+        <!-- Live Delivery Location Button -->
+        <button type="button" id="nav-location-btn" class="nav-location-pill" title="Current Delivery Location: Click to change">
+          <span class="nav-location-icon">📍</span>
+          <span class="nav-location-label" id="nav-location-display">Meerut, UP</span>
+          <span class="nav-location-dot"></span>
+        </button>
         <div class="live-savings-pill">
           <span class="savings-dot"></span>
           <span>Save up to <strong>35%</strong> per order</span>
@@ -547,6 +663,20 @@
         <p class="hero-subtitle">
           Prices and delivery fees change drastically across apps. BiteWise aggregates and compares item costs, platform charges, and delivery fees side-by-side so you always pay the lowest price.
         </p>
+
+        <!-- Live Food Search Location Indicator Strip -->
+        <div class="hero-location-strip" id="hero-location-strip">
+          <span class="hero-loc-pin">📍</span>
+          <span class="hero-loc-text">Delivering to <strong id="hero-current-location">Meerut, UP</strong></span>
+          <button type="button" class="hero-loc-gps-btn" id="hero-gps-btn" title="Detect device GPS location">
+            <span class="gps-icon">🎯</span>
+            <span class="hero-gps-btn-text">Use Device GPS</span>
+          </button>
+          <button type="button" class="hero-loc-change-btn" id="hero-change-loc-btn" title="Change food search location">
+            <span>Change</span>
+            <span class="hero-loc-arrow">&#8250;</span>
+          </button>
+        </div>
 
         <!-- Search Bar -->
         <form class="search-wrapper" id="search-form" onsubmit="return false;" role="search">

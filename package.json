@@ -1,0 +1,25 @@
+{
+  "name": "mini-project-3rd-sem",
+  "version": "1.0.0",
+  "description": "BiteWise is a food price comparison engine.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anishk87sa/Compare_Food_Order.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/anishk87sa/Compare_Food_Order/issues"
+  },
+  "homepage": "https://github.com/anishk87sa/Compare_Food_Order#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.2"
+  }
+}

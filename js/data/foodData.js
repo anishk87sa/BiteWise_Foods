@@ -19,7 +19,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-001",
       name: "Behrouz Biryani",
-      location: "Indiranagar, Bangalore",
+      location: "Civil Lines, Meerut, UP",
       distanceKm: 3.4
     },
     platforms: [
@@ -32,7 +32,7 @@ export const foodItems = [
         discount: 50,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -44,7 +44,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "25 mins",
         deliveryTimeMins: 25,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -56,7 +56,7 @@ export const foodItems = [
         discount: 20,
         estimatedDeliveryTime: "35 mins",
         deliveryTimeMins: 35,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -74,7 +74,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-002",
       name: "Domino's Pizza",
-      location: "Koramangala, Bangalore",
+      location: "Abu Lane, Meerut, UP",
       distanceKm: 2.1
     },
     platforms: [
@@ -87,7 +87,7 @@ export const foodItems = [
         discount: 0,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -99,7 +99,7 @@ export const foodItems = [
         discount: 50,
         estimatedDeliveryTime: "24 mins",
         deliveryTimeMins: 24,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -111,7 +111,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "32 mins",
         deliveryTimeMins: 32,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -129,7 +129,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-003",
       name: "Burger King",
-      location: "HSR Layout, Bangalore",
+      location: "Shopprix Mall, Meerut, UP",
       distanceKm: 1.8
     },
     platforms: [
@@ -142,7 +142,7 @@ export const foodItems = [
         discount: 25,
         estimatedDeliveryTime: "20 mins",
         deliveryTimeMins: 20,
-        restaurantLocation: "HSR Layout, Bangalore",
+        restaurantLocation: "Shopprix Mall, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -154,7 +154,7 @@ export const foodItems = [
         discount: 15,
         estimatedDeliveryTime: "18 mins",
         deliveryTimeMins: 18,
-        restaurantLocation: "HSR Layout, Bangalore",
+        restaurantLocation: "Shopprix Mall, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -166,7 +166,7 @@ export const foodItems = [
         discount: 0,
         estimatedDeliveryTime: "28 mins",
         deliveryTimeMins: 28,
-        restaurantLocation: "HSR Layout, Bangalore",
+        restaurantLocation: "Shopprix Mall, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -184,7 +184,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-004",
       name: "Wow! Momo",
-      location: "BTM Layout, Bangalore",
+      location: "Civil Lines, Meerut, UP",
       distanceKm: 2.9
     },
     platforms: [
@@ -197,7 +197,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "25 mins",
         deliveryTimeMins: 25,
-        restaurantLocation: "BTM Layout, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -209,7 +209,7 @@ export const foodItems = [
         discount: 45,
         estimatedDeliveryTime: "20 mins",
         deliveryTimeMins: 20,
-        restaurantLocation: "BTM Layout, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -221,7 +221,7 @@ export const foodItems = [
         discount: 10,
         estimatedDeliveryTime: "28 mins",
         deliveryTimeMins: 28,
-        restaurantLocation: "BTM Layout, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -239,7 +239,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-005",
       name: "Faasos",
-      location: "Indiranagar, Bangalore",
+      location: "Civil Lines, Meerut, UP",
       distanceKm: 3.0
     },
     platforms: [
@@ -252,7 +252,7 @@ export const foodItems = [
         discount: 20,
         estimatedDeliveryTime: "28 mins",
         deliveryTimeMins: 28,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -264,7 +264,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "22 mins",
         deliveryTimeMins: 22,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -276,7 +276,7 @@ export const foodItems = [
         discount: 15,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -294,7 +294,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-006",
       name: "Firangi Bake",
-      location: "Koramangala, Bangalore",
+      location: "Abu Lane, Meerut, UP",
       distanceKm: 2.7
     },
     platforms: [
@@ -307,7 +307,7 @@ export const foodItems = [
         discount: 35,
         estimatedDeliveryTime: "32 mins",
         deliveryTimeMins: 32,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -319,7 +319,7 @@ export const foodItems = [
         discount: 25,
         estimatedDeliveryTime: "26 mins",
         deliveryTimeMins: 26,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -331,7 +331,7 @@ export const foodItems = [
         discount: 10,
         estimatedDeliveryTime: "35 mins",
         deliveryTimeMins: 35,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -349,7 +349,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-007",
       name: "Meghana Foods",
-      location: "Koramangala 5th Block, Bangalore",
+      location: "Begum Bridge, Meerut, UP",
       distanceKm: 1.5
     },
     platforms: [
@@ -362,7 +362,7 @@ export const foodItems = [
         discount: 40,
         estimatedDeliveryTime: "25 mins",
         deliveryTimeMins: 25,
-        restaurantLocation: "Koramangala 5th Block, Bangalore",
+        restaurantLocation: "Begum Bridge, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -374,7 +374,7 @@ export const foodItems = [
         discount: 20,
         estimatedDeliveryTime: "22 mins",
         deliveryTimeMins: 22,
-        restaurantLocation: "Koramangala 5th Block, Bangalore",
+        restaurantLocation: "Begum Bridge, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -386,7 +386,7 @@ export const foodItems = [
         discount: 0,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Koramangala 5th Block, Bangalore",
+        restaurantLocation: "Begum Bridge, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -404,7 +404,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-008",
       name: "McDonald's",
-      location: "Forum Mall, Koramangala, Bangalore",
+      location: "Shopprix Mall, Delhi Road, Meerut, UP",
       distanceKm: 2.4
     },
     platforms: [
@@ -417,7 +417,7 @@ export const foodItems = [
         discount: 20,
         estimatedDeliveryTime: "24 mins",
         deliveryTimeMins: 24,
-        restaurantLocation: "Forum Mall, Koramangala, Bangalore",
+        restaurantLocation: "Shopprix Mall, Delhi Road, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -429,7 +429,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "20 mins",
         deliveryTimeMins: 20,
-        restaurantLocation: "Forum Mall, Koramangala, Bangalore",
+        restaurantLocation: "Shopprix Mall, Delhi Road, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -441,7 +441,7 @@ export const foodItems = [
         discount: 10,
         estimatedDeliveryTime: "28 mins",
         deliveryTimeMins: 28,
-        restaurantLocation: "Forum Mall, Koramangala, Bangalore",
+        restaurantLocation: "Shopprix Mall, Delhi Road, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -459,7 +459,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-009",
       name: "Ovenstory Pizza",
-      location: "Indiranagar, Bangalore",
+      location: "Civil Lines, Meerut, UP",
       distanceKm: 3.1
     },
     platforms: [
@@ -472,7 +472,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "35 mins",
         deliveryTimeMins: 35,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -484,7 +484,7 @@ export const foodItems = [
         discount: 20,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -496,7 +496,7 @@ export const foodItems = [
         discount: 0,
         estimatedDeliveryTime: "35 mins",
         deliveryTimeMins: 35,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -514,7 +514,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-010",
       name: "The Belgian Waffle Co.",
-      location: "Koramangala, Bangalore",
+      location: "Abu Lane, Meerut, UP",
       distanceKm: 1.9
     },
     platforms: [
@@ -527,7 +527,7 @@ export const foodItems = [
         discount: 15,
         estimatedDeliveryTime: "22 mins",
         deliveryTimeMins: 22,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -539,7 +539,7 @@ export const foodItems = [
         discount: 25,
         estimatedDeliveryTime: "18 mins",
         deliveryTimeMins: 18,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -551,7 +551,7 @@ export const foodItems = [
         discount: 0,
         estimatedDeliveryTime: "25 mins",
         deliveryTimeMins: 25,
-        restaurantLocation: "Koramangala, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -569,7 +569,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-011",
       name: "Punjab Grill",
-      location: "Indiranagar, Bangalore",
+      location: "Civil Lines, Meerut, UP",
       distanceKm: 2.8
     },
     platforms: [
@@ -582,7 +582,7 @@ export const foodItems = [
         discount: 40,
         estimatedDeliveryTime: "25 mins",
         deliveryTimeMins: 25,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -594,7 +594,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "22 mins",
         deliveryTimeMins: 22,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -606,7 +606,7 @@ export const foodItems = [
         discount: 10,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Indiranagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -624,7 +624,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-012",
       name: "Pizza Hut",
-      location: "Whitefield, Bangalore",
+      location: "Abu Lane, Meerut, UP",
       distanceKm: 4.2
     },
     platforms: [
@@ -637,7 +637,7 @@ export const foodItems = [
         discount: 60,
         estimatedDeliveryTime: "35 mins",
         deliveryTimeMins: 35,
-        restaurantLocation: "Whitefield, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -649,7 +649,7 @@ export const foodItems = [
         discount: 50,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Whitefield, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -661,7 +661,7 @@ export const foodItems = [
         discount: 0,
         estimatedDeliveryTime: "40 mins",
         deliveryTimeMins: 40,
-        restaurantLocation: "Whitefield, Bangalore",
+        restaurantLocation: "Abu Lane, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -679,7 +679,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-013",
       name: "Chicago Pizza Pie",
-      location: "Domlur, Bangalore",
+      location: "Modipuram, Meerut, UP",
       distanceKm: 2.3
     },
     platforms: [
@@ -692,7 +692,7 @@ export const foodItems = [
         discount: 45,
         estimatedDeliveryTime: "32 mins",
         deliveryTimeMins: 32,
-        restaurantLocation: "Domlur, Bangalore",
+        restaurantLocation: "Modipuram, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -704,7 +704,7 @@ export const foodItems = [
         discount: 35,
         estimatedDeliveryTime: "28 mins",
         deliveryTimeMins: 28,
-        restaurantLocation: "Domlur, Bangalore",
+        restaurantLocation: "Modipuram, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -716,7 +716,7 @@ export const foodItems = [
         discount: 20,
         estimatedDeliveryTime: "35 mins",
         deliveryTimeMins: 35,
-        restaurantLocation: "Domlur, Bangalore",
+        restaurantLocation: "Modipuram, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -734,7 +734,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-014",
       name: "Jumbo's Pizza",
-      location: "Sadashivanagar, Bangalore",
+      location: "Saket, Meerut, UP",
       distanceKm: 3.5
     },
     platforms: [
@@ -747,7 +747,7 @@ export const foodItems = [
         discount: 40,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Sadashivanagar, Bangalore",
+        restaurantLocation: "Saket, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -759,7 +759,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "26 mins",
         deliveryTimeMins: 26,
-        restaurantLocation: "Sadashivanagar, Bangalore",
+        restaurantLocation: "Saket, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -771,7 +771,7 @@ export const foodItems = [
         discount: 15,
         estimatedDeliveryTime: "32 mins",
         deliveryTimeMins: 32,
-        restaurantLocation: "Sadashivanagar, Bangalore",
+        restaurantLocation: "Saket, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -789,7 +789,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-015",
       name: "Theobroma Cacao",
-      location: "Jayanagar, Bangalore",
+      location: "Civil Lines, Meerut, UP",
       distanceKm: 2.6
     },
     platforms: [
@@ -802,7 +802,7 @@ export const foodItems = [
         discount: 35,
         estimatedDeliveryTime: "25 mins",
         deliveryTimeMins: 25,
-        restaurantLocation: "Jayanagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -814,7 +814,7 @@ export const foodItems = [
         discount: 40,
         estimatedDeliveryTime: "21 mins",
         deliveryTimeMins: 21,
-        restaurantLocation: "Jayanagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -826,7 +826,7 @@ export const foodItems = [
         discount: 0,
         estimatedDeliveryTime: "28 mins",
         deliveryTimeMins: 28,
-        restaurantLocation: "Jayanagar, Bangalore",
+        restaurantLocation: "Civil Lines, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -844,7 +844,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-016",
       name: "Byg Byg Burger",
-      location: "MG Road, Bangalore",
+      location: "Meerut Cantt, Meerut, UP",
       distanceKm: 1.2
     },
     platforms: [
@@ -857,7 +857,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "20 mins",
         deliveryTimeMins: 20,
-        restaurantLocation: "MG Road, Bangalore",
+        restaurantLocation: "Meerut Cantt, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -869,7 +869,7 @@ export const foodItems = [
         discount: 50,
         estimatedDeliveryTime: "18 mins",
         deliveryTimeMins: 18,
-        restaurantLocation: "MG Road, Bangalore",
+        restaurantLocation: "Meerut Cantt, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -881,7 +881,7 @@ export const foodItems = [
         discount: 10,
         estimatedDeliveryTime: "22 mins",
         deliveryTimeMins: 22,
-        restaurantLocation: "MG Road, Bangalore",
+        restaurantLocation: "Meerut Cantt, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -899,7 +899,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-017",
       name: "Meals on Cloud",
-      location: "Bellandur, Bangalore",
+      location: "Ganga Nagar, Meerut, UP",
       distanceKm: 3.8
     },
     platforms: [
@@ -912,7 +912,7 @@ export const foodItems = [
         discount: 25,
         estimatedDeliveryTime: "32 mins",
         deliveryTimeMins: 32,
-        restaurantLocation: "Bellandur, Bangalore",
+        restaurantLocation: "Ganga Nagar, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -924,7 +924,7 @@ export const foodItems = [
         discount: 35,
         estimatedDeliveryTime: "28 mins",
         deliveryTimeMins: 28,
-        restaurantLocation: "Bellandur, Bangalore",
+        restaurantLocation: "Ganga Nagar, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -936,7 +936,7 @@ export const foodItems = [
         discount: 10,
         estimatedDeliveryTime: "35 mins",
         deliveryTimeMins: 35,
-        restaurantLocation: "Bellandur, Bangalore",
+        restaurantLocation: "Ganga Nagar, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -954,7 +954,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-018",
       name: "Smoke House Deli",
-      location: "Indra Nagar, Bangalore",
+      location: "Shastri Nagar, Meerut, UP",
       distanceKm: 3.2
     },
     platforms: [
@@ -967,7 +967,7 @@ export const foodItems = [
         discount: 40,
         estimatedDeliveryTime: "28 mins",
         deliveryTimeMins: 28,
-        restaurantLocation: "Indra Nagar, Bangalore",
+        restaurantLocation: "Shastri Nagar, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -979,7 +979,7 @@ export const foodItems = [
         discount: 30,
         estimatedDeliveryTime: "24 mins",
         deliveryTimeMins: 24,
-        restaurantLocation: "Indra Nagar, Bangalore",
+        restaurantLocation: "Shastri Nagar, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -991,7 +991,7 @@ export const foodItems = [
         discount: 0,
         estimatedDeliveryTime: "32 mins",
         deliveryTimeMins: 32,
-        restaurantLocation: "Indra Nagar, Bangalore",
+        restaurantLocation: "Shastri Nagar, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]
@@ -1009,7 +1009,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-019",
       name: "Craft Pizzeria",
-      location: "Cunningham Road, Bangalore",
+      location: "Mangal Pandey Nagar, Meerut, UP",
       distanceKm: 2.8
     },
     platforms: [
@@ -1022,7 +1022,7 @@ export const foodItems = [
         discount: 35,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Cunningham Road, Bangalore",
+        restaurantLocation: "Mangal Pandey Nagar, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -1034,7 +1034,7 @@ export const foodItems = [
         discount: 45,
         estimatedDeliveryTime: "26 mins",
         deliveryTimeMins: 26,
-        restaurantLocation: "Cunningham Road, Bangalore",
+        restaurantLocation: "Mangal Pandey Nagar, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -1046,7 +1046,7 @@ export const foodItems = [
         discount: 15,
         estimatedDeliveryTime: "33 mins",
         deliveryTimeMins: 33,
-        restaurantLocation: "Cunningham Road, Bangalore",
+        restaurantLocation: "Mangal Pandey Nagar, Meerut, UP",
         orderUrl: "https://www.eatsure.com"
       }
     ]
@@ -1064,7 +1064,7 @@ export const foodItems = [
     restaurant: {
       id: "rest-020",
       name: "Nando's Peri-Peri",
-      location: "Phoenix Mall, Bangalore",
+      location: "Era Mall, Delhi Road, Meerut, UP",
       distanceKm: 4.5
     },
     platforms: [
@@ -1077,7 +1077,7 @@ export const foodItems = [
         discount: 40,
         estimatedDeliveryTime: "35 mins",
         deliveryTimeMins: 35,
-        restaurantLocation: "Phoenix Mall, Bangalore",
+        restaurantLocation: "Era Mall, Delhi Road, Meerut, UP",
         orderUrl: "https://www.zomato.com"
       },
       {
@@ -1089,7 +1089,7 @@ export const foodItems = [
         discount: 50,
         estimatedDeliveryTime: "30 mins",
         deliveryTimeMins: 30,
-        restaurantLocation: "Phoenix Mall, Bangalore",
+        restaurantLocation: "Era Mall, Delhi Road, Meerut, UP",
         orderUrl: "https://www.swiggy.com"
       },
       {
@@ -1101,7 +1101,7 @@ export const foodItems = [
         discount: 20,
         estimatedDeliveryTime: "38 mins",
         deliveryTimeMins: 38,
-        restaurantLocation: "Phoenix Mall, Bangalore",
+        restaurantLocation: "Era Mall, Delhi Road, Meerut, UP",
         orderUrl: "https://magicpin.in"
       }
     ]

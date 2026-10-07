@@ -45,15 +45,20 @@ export class FoursquareProvider extends FoodProvider {
         }
     }
 
-    async searchRestaurants(location, query) {
+    async searchRestaurants(location, query, coords = null) {
         try {
-            const data = await this._callFoursquareAPI('/places/search', {
-                near: location || 'New York, NY',
+            const params = {
                 query: query || 'food',
                 categories: '13000', // 13000 is Dining and Drinking category in FS v3
                 limit: 10,
                 fields: 'fsq_id,name,rating,stats,location,categories,photos,price,hours'
-            });
+            };
+            if (coords && coords.lat && coords.lng) {
+                params.ll = `${coords.lat},${coords.lng}`;
+            } else {
+                params.near = location || 'Meerut, UP';
+            }
+            const data = await this._callFoursquareAPI('/places/search', params);
 
             if (!data || !data.results) return [];
 

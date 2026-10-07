@@ -45,14 +45,21 @@ export class YelpProvider extends FoodProvider {
         }
     }
 
-    async searchRestaurants(location, query) {
+    async searchRestaurants(location, query, coords = null, offset = 0) {
         try {
-            const data = await this._callYelpAPI('/businesses/search', {
-                location: location || 'San Francisco, CA',
+            const params = {
                 term: query || 'food',
                 categories: 'restaurants',
-                limit: 10
-            });
+                limit: 10,
+                offset: offset
+            };
+            if (coords && coords.lat && coords.lng) {
+                params.latitude = coords.lat;
+                params.longitude = coords.lng;
+            } else {
+                params.location = location || 'Meerut, UP';
+            }
+            const data = await this._callYelpAPI('/businesses/search', params);
 
             if (!data || !data.businesses) return [];
 

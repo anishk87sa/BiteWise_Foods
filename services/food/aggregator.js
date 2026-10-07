@@ -16,15 +16,16 @@ export class FoodAggregator {
         this.MENU_CACHE_TTL = 60 * 5 * 1000; // 5 minutes
     }
 
-    _getCacheKey(type, location, idOrQuery) {
-        return `${type}:${location.toLowerCase()}:${idOrQuery.toLowerCase()}`;
+    _getCacheKey(type, location, idOrQuery, coords = null, offset = 0) {
+        const coordSuffix = coords && coords.lat && coords.lng ? `:${coords.lat.toFixed(3)},${coords.lng.toFixed(3)}` : '';
+        return `${type}:${(location || '').toLowerCase()}:${(idOrQuery || '').toLowerCase()}${coordSuffix}:offset${offset}`;
     }
 
     /**
-     * Search restaurants across multiple providers
+     * Search restaurants across multiple providers with device location coordinates
      */
-    async searchRestaurants(location, query, requestedProvider = null) {
-        const cacheKey = this._getCacheKey('search', location, query);
+    async searchRestaurants(location, query, requestedProvider = null, coords = null, offset = 0) {
+        const cacheKey = this._getCacheKey('search', location, query, coords, offset);
         const cached = this.cache.get(cacheKey);
         if (cached && Date.now() - cached.timestamp < this.SEARCH_CACHE_TTL) {
             return cached.data;
@@ -40,7 +41,7 @@ export class FoodAggregator {
 
         const promises = Object.entries(providersToRun).map(async ([name, provider]) => {
             try {
-                const results = await provider.searchRestaurants(location, query);
+                const results = await provider.searchRestaurants(location, query, coords, offset);
                 return { name, success: true, results };
             } catch (error) {
                 return { name, success: false, error: error.message };
@@ -173,6 +174,9 @@ export class FoodAggregator {
                 });
                 // Prefer higher rating or more fields if merging
                 if (rest.image && !existing.image) existing.image = rest.image;
+                if (rest.featuredItems && rest.featuredItems.length > 0 && (!existing.featuredItems || existing.featuredItems.length === 0)) {
+                    existing.featuredItems = rest.featuredItems;
+                }
             } else {
                 merged.push({
                     canonicalId: rest.id, // Primary ID for fetching menus
@@ -182,9 +186,12 @@ export class FoodAggregator {
                     ratingCount: rest.ratingCount,
                     cuisine: rest.cuisine,
                     address: rest.address,
+                    latitude: rest.latitude !== undefined ? rest.latitude : null,
+                    longitude: rest.longitude !== undefined ? rest.longitude : null,
                     priceRange: rest.priceRange,
                     isOpen: rest.isOpen,
                     deliveryTime: rest.deliveryTime,
+                    featuredItems: rest.featuredItems || [],
                     providers: [{
                         provider: rest.provider,
                         providerRestaurantId: rest.providerRestaurantId
